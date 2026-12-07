@@ -1,0 +1,72 @@
+Level 1 - HTML Basics (Complete Notes)
+========================================
+
+1. What is HTML?
+----------------
+- HTML stands for HyperText Markup Language.
+- It is a markup language (not a programming language) used to define the
+  structure and content of a webpage—like the skeleton of a human body.
+- Web stack roles:
+  * HTML -> Structure / Content (skeleton)
+  * CSS  -> Styling / Appearance (skin & clothes)
+  * JS   -> Logic / Interactivity (brain & muscles)
+
+2. File Naming & index.html
+---------------------------
+- HTML files use the .html (or .htm) extension.
+- index.html is the standard filename for a website's homepage; web servers
+  automatically look for index.html when opening a folder/domain.
+
+3. HTML Boilerplate (! shortcut in VS Code)
+-------------------------------------------
+Typing `!` and pressing Tab/Enter in VS Code generates the standard HTML5
+boilerplate:
+
+  <!DOCTYPE html>        -> Tells the browser this document uses HTML5.
+  <html lang="en">       -> Root element wrapping the entire page.
+    <head>               -> Container for metadata (not shown on the page).
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>...</title> -> Sets the title shown in the browser tab.
+    </head>
+    <body>               -> Contains all visible content rendered on the page.
+      ...
+    </body>
+  </html>
+
+4. Tags vs. Elements
+--------------------
+- Tag: A keyword enclosed in angle brackets, e.g. <p> (opening) and </p> (closing).
+- Element: The complete unit = Opening Tag + Content + Closing Tag.
+  Example: <p>Hello World</p>
+- Container tags: Have both opening and closing tags and wrap content or other
+  tags (e.g., <html>...</html>, <body>...</body>, <p>...</p>).
+- Empty / Self-closing tags: Have no closing tag and no inner content
+  (e.g., <meta ...> in <head>).
+
+5. Attributes
+-------------
+- Attributes provide extra information about an element and are written inside
+  the opening tag as name="value" pairs.
+- Level 1 examples from your boilerplate:
+  * lang="en"         -> Declares the page language is English.
+  * charset="UTF-8"   -> Sets character encoding so symbols/emojis render properly.
+  * name & content    -> Configures viewport scaling for mobile/desktop screens.
+
+6. Paragraph Tag (<p>) & Whitespace
+-----------------------------------
+- <p>...</p> defines a paragraph block of text.
+- HTML collapses multiple spaces, tabs, and line breaks inside <p> into a
+  single space when rendered in the browser.
+
+7. Comments & Case Insensitivity
+--------------------------------
+- Comment syntax: <!-- Your note here -->
+  Comments are ignored by the browser and used to leave notes in code.
+- HTML tags are NOT case-sensitive (<p> and <P> work the same), but lowercase
+  is the universal industry standard.
+
+8. Browser DevTools (Inspect)
+-----------------------------
+- Right-click anywhere on a webpage and choose "Inspect" (or press F12 /
+  Ctrl+Shift+I) to view the live HTML structure in the Elements tab.
