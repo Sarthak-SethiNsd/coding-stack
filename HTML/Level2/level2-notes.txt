@@ -1,0 +1,57 @@
+Level 2 - Basic HTML Tags & Attributes (Complete Notes)
+========================================================
+
+1. HTML Attributes
+------------------
+- Attributes add extra information to an opening tag as name="value" pairs.
+- Example: <html lang="en">, <a href="...">, <img src="..." alt="...">
+
+2. Heading Tags (<h1> to <h6>)
+------------------------------
+- Define page headings in order of importance (not just size):
+  * <h1> -> Most important / main heading
+  * <h2> to <h5> -> Subheadings
+  * <h6> -> Least important heading
+
+3. Anchor Tag (<a>) & URLs
+--------------------------
+- Creates hyperlinks: <a href="url">Link Text</a>
+- target="_blank" -> Opens the link in a new browser tab.
+- Absolute URL -> Full web address (e.g., https://google.com/).
+- Relative URL -> Path relative to current file:
+  * ./hello.html        -> Same folder (or just hello.html)
+  * ./sub/hello.html    -> Subfolder
+  * /hello.html         -> Starts from the root folder/domain (avoid unless intended)
+
+4. Image Tag (<img>)
+--------------------
+- Self-closing tag: <img src="url" alt="description" width="200">
+- src   -> Image URL or local file path.
+- alt   -> Fallback text if image fails to load (also for accessibility).
+- width / height -> Adjusts size (change only one at a time in HTML to keep aspect ratio).
+- Clickable image -> Wrap <img> inside <a href="...">...</a>.
+
+5. Line Break (<br/>) & Horizontal Rule (<hr/>)
+-----------------------------------------------
+- <br/> -> Moves content to the next line without starting a new paragraph.
+- <hr/> -> Draws a horizontal divider line between sections.
+
+6. Text Formatting Tags
+-----------------------
+- <b> / <strong> -> Bold / Important text
+- <i> / <em>     -> Italic / Emphasized text
+- <u>            -> Underlined text
+- <mark>         -> Highlighted text
+- <del>          -> Strikethrough (deleted) text
+- <big>          -> Larger text (obsolete in HTML5; use CSS font-size instead)
+- <small>        -> Smaller text
+
+7. Subscript (<sub>) & Superscript (<sup>)
+------------------------------------------
+- <sub> -> Lowered text (e.g., H2O -> H<sub>2</sub>O)
+- <sup> -> Raised text (e.g., 3^2 -> 3<sup>2</sup>)
+
+8. Preformatted Text (<pre>)
+----------------------------
+- Displays text exactly as written in the source code, preserving spaces,
+  indentation, and line breaks (unlike <p>, which collapses them).
