@@ -1,0 +1,59 @@
+<!-- Page layout techniques: semantic tags describe their meaning (e.g. <header>, <main>, <footer>) -->
+<!-- Inside <main>: <section> (thematic group), <article> (self-contained content), <aside> (sidebar/ads) -->
+<!-- Block elements: take full width & start on a new line (e.g. <div>, <p>, <h1>-<h6>, <section>) -->
+<!-- Inline elements: take only content width & stay on the same line (e.g. <span>, <a>, <b>, <img>) -->
+<!-- <div> = non-semantic block container | <span> = non-semantic inline container -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>  <!-- Top intro / navigation area -->
+        <h1>My Portfolio</h1>
+        <nav>  <!-- Block semantic tag for navigation links (from screenshot) -->
+            <a href="#experience">Experience</a>  |
+            <a href="#projects">Projects</a>
+        </nav>
+    </header>
+
+    <main>  <!-- Primary unique content of the page -->
+        <section id="experience">  <!-- Groups related content -->
+            <h2>Experience</h2>
+            <p>Worked on <abbr title="HyperText Markup Language">HTML</abbr> basics.</p>  <!-- <abbr>: inline abbreviation with tooltip -->
+        </section>
+
+        <article id="projects">  <!-- Self-contained, reusable content (e.g. blog post, project card) -->
+            <h2>Projects</h2>
+            <p>Built a <span style="color: blue;">Level 3 layout</span> using semantic tags.</p>  <!-- <span>: inline container -->
+            <p>Inline code: <code>&lt;div&gt;</code> | Shortcut: <kbd>Ctrl + S</kbd></p>  <!-- <code> & <kbd>: inline tags from screenshot -->
+            <p>Published on <time datetime="2026-12-09">Dec 9, 2026</time> — <q>Clean HTML matters</q></p>  <!-- <time> & <q>: inline tags -->
+
+            <figure>  <!-- Block container for media + caption (from screenshot) -->
+                <img src="https://picsum.photos/150" alt="Project preview" width="150">
+                <figcaption>Sample project preview</figcaption>
+            </figure>
+
+            <blockquote>  <!-- Block tag for longer quotations (from screenshot) -->
+                "Semantic HTML makes pages accessible and SEO-friendly."
+            </blockquote>
+        </article>
+
+        <aside>  <!-- Secondary content aside from main content (e.g. ads, related links) -->
+            <p>Sponsored / Related Links</p>
+        </aside>
+
+        <div>  <!-- Generic block container (takes full width) -->
+            <p>Inside a div (block element)</p>
+        </div>
+    </main>
+
+    <footer>  <!-- Bottom section: copyright, contact, links -->
+        <p>Hi everyone</p>
+        <address>Contact: example@email.com</address>  <!-- Block tag for contact/author info (from screenshot) -->
+    </footer>
+</body>
+</html>

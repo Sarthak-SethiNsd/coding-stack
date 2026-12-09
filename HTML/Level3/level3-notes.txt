@@ -1,0 +1,41 @@
+Level 3 - Page Layout, Semantic Tags, Block vs Inline (Complete Notes)
+======================================================================
+
+1. Semantic Layout Tags
+-----------------------
+Semantic tags clearly describe their purpose to browsers, developers, and
+screen readers (better for accessibility and SEO):
+
+- <header>  -> Top section of a page/section (logo, title, navigation).
+- <nav>     -> Navigation links (menu bar).
+- <main>    -> Main unique content of the page (use once per page).
+- <section> -> Thematic grouping of content (e.g., Experience, About).
+- <article> -> Self-contained content that makes sense on its own (blog post, card).
+- <aside>   -> Side content related to main content (sidebars, ads, tips).
+- <footer>  -> Bottom section (copyright, contact info, extra links).
+
+2. Block vs. Inline Elements
+----------------------------
+- Block elements:
+  * Always start on a new line and take up the full available width.
+  * <div> is the generic non-semantic block container.
+- Inline elements:
+  * Stay on the same line and take only as much width as their content needs.
+  * <span> is the generic non-semantic inline container.
+
+3. Important Block Tags (from Screenshot)
+-----------------------------------------
+- Layout & Structure : <header>, <nav>, <main>, <section>, <article>, <aside>, <footer>, <div>
+- Text & Content     : <p>, <h1>-<h6>, <pre>, <hr>, <blockquote>, <address>
+- Media & Grouping   : <figure>, <figcaption>, <canvas>
+- Lists & Forms*     : <ul>, <ol>, <li>, <dl>, <dt>, <dd>, <form>, <fieldset>
+  (*covered in detail in Level 4)
+
+4. Important Inline Tags (from Screenshot)
+------------------------------------------
+- Links & Media      : <a>, <img>, <br>
+- Text & Formatting  : <b>, <strong>, <i>, <em>, <small>, <sub>, <sup>, <span>
+- Code & Technical   : <code>, <kbd> (keyboard input), <samp>, <var>
+- Quotes & Metadata  : <q> (short quote), <cite>, <abbr> (abbreviation), <time>
+- Interactive*       : <button>, <input>, <label>, <select>, <textarea>, <output>
+  (*covered in detail in Level 4)
