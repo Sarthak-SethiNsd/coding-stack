@@ -1,0 +1,41 @@
+Level 4 - Lists, Tables, Forms & Media (Complete Notes)
+=========================================================
+
+1. Lists in HTML
+----------------
+- <ul> ... </ul> : Unordered list (bullets).
+- <ol> ... </ol> : Ordered list (numbers).
+- <li> ... </li> : List item inside <ul> or <ol>.
+- Sub-lists (nested lists) must always be placed inside a parent <li>...</li>.
+
+2. Tables in HTML
+-----------------
+- <table>   : Wraps the entire table.
+- <caption> : Title/caption for the table.
+- <thead>   : Groups the table header row(s).
+- <tbody>   : Groups the table body data row(s).
+- <tr>      : Table row.
+- <th>      : Table header cell (bold and centered by default).
+- <td>      : Table data cell.
+- colspan="N" : Merges one cell horizontally across N columns.
+
+3. Forms & Inputs (<form>)
+--------------------------
+- <form action="/action.php"> : Collects user input; action defines where data
+  is sent on submit.
+- <label for="id">            : Links text to an input's id; clicking the label
+  focuses/selects that input.
+- <input type="text">         : Single-line text field (use placeholder="...").
+- <input type="password">     : Masked password field (shows dots).
+- <input type="radio">        : Choose 1 option from a group sharing the same name.
+- <input type="checkbox">     : Choose multiple options independently.
+- <textarea rows="4" cols="30"> : Multi-line text input box.
+- <select> + <option>         : Dropdown list of selectable options.
+- <input type="submit" value="Submit"> : Button to submit the form.
+
+4. Embedded Media (<iframe> & <video>)
+--------------------------------------
+- <iframe src="..." width="..." height="..." title="..."></iframe>
+  Embeds another webpage or external video inside your page.
+- <video src="..." width="..." controls>Fallback text</video>
+  Embeds a video file directly; controls adds play/pause/volume buttons.

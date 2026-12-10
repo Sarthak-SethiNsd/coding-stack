@@ -1,0 +1,154 @@
+<!-- list -> used to represent real life list data -->
+<!-- unordered (bullet form) list <ul></ul>, ordered (numbering form) list <ol></ol> -->
+<!-- tables in html -> <tr> table row, <td> table data, <th> table header -->
+<!-- form -> used to collect data from the user (e.g. sign up / login / contact me) -->
+<!-- action in form -> defines where/what action is performed when the form is submitted -->
+<!-- label -> associates text with an input (using for="id") so clicking the text focuses/selects it -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul>  <!-- Unordered list -->
+        <li>Fruits
+            <ul>  <!-- Sub unordered list (nested inside parent <li>) -->
+                <li>Apple</li>
+                <li>Mango</li>
+            </ul>
+        </li>
+        <li>Vegetables
+            <ul>
+                <li>Tomato</li>
+                <li>Potato</li>
+            </ul>
+        </li>
+        <li>Table</li>
+    </ul>
+    <hr/>
+
+    <ol>  <!-- Ordered list -->
+        <li>Fruits
+            <ol>  <!-- Sub ordered list (nested inside parent <li>) -->
+                <li>Apple</li>
+                <li>Mango</li>
+            </ol>
+        </li>
+        <li>Vegetables
+            <ol>
+                <li>Tomato</li>
+                <li>Potato</li>
+            </ol>
+        </li>
+        <li>Table</li>
+    </ol>
+    <hr/>
+
+    <table>
+        <caption>Names</caption>  <!-- Caption for table -->
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Surname</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Sarthak</td>
+                <td>Sethi</td>
+            </tr>
+        </tbody>
+    </table>
+    <hr/>
+
+    <table>
+        <caption>Names</caption>  <!-- Caption for table -->
+        <thead>
+            <tr>
+                <th colspan="2">Name</th>  <!-- colspan merges one header across multiple columns -->
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Sarthak</td>
+                <td>Sethi</td>
+            </tr>
+        </tbody>
+    </table>
+    <hr/>
+
+    <form action="/action.php">
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="username">
+        <br/><br/>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="password">  <!-- Input characters are masked as dots -->
+        <br/><br/>
+
+        <!-- Radio type allows selecting only 1 option from the same name group -->
+        <p>Select your class:</p>
+        <label for="class11">
+            <input type="radio" value="Class XI" name="Class" id="class11"> Class XI
+        </label>
+        <label for="class12">
+            <input type="radio" value="Class XII" name="Class" id="class12"> Class XII
+        </label>
+        <br/><br/>
+
+        <!-- Checkbox -> allows selecting multiple options independently -->
+        <p>Select your subjects:</p>
+        <label for="math">
+            <input type="checkbox" value="Math" name="subject" id="math"> Math
+        </label>
+        <label for="cs">
+            <input type="checkbox" value="CS" name="subject" id="cs"> Computer Science
+        </label>
+        <label for="phy">
+            <input type="checkbox" value="Physics" name="subject" id="phy"> Physics
+        </label>
+        <br/><br/>
+
+        <!-- Textarea -> multi-line text input box (rows & cols control size) -->
+        <label for="feedback">Feedback:</label><br/>
+        <textarea name="feedback" id="feedback" rows="4" cols="30" placeholder="Please give your valuable feedback here"></textarea>
+        <br/><br/>
+
+        <!-- Select -> dropdown menu with <option> items -->
+        <label for="city">Select your city:</label>
+        <select name="city" id="city">
+            <option value="Delhi">Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Pune">Pune</option>
+        </select>
+        <br/><br/>
+
+        <!-- Submit input type -> button that submits the form data to action URL -->
+        <input type="submit" value="Submit">
+    </form>
+    <hr/>
+
+    <!-- Iframe tag -> embeds another webpage or video inside the current page -->
+    <h3>Embedded Page (iframe)</h3>
+    <iframe
+        src="https://www.wikipedia.org/"
+        width="560"
+        height="315"
+        title="Wikipedia">
+    </iframe>
+    <hr/>
+
+    <!-- Video tag -> embeds a video file directly (controls adds play/pause/volume) -->
+    <h3>Video Player</h3>
+    <video
+        src="https://www.w3schools.com/html/mov_bbb.mp4"
+        width="560"
+        controls>
+        Your browser does not support the video tag.
+    </video>
+</body>
+</html>
