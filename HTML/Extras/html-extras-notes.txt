@@ -1,0 +1,40 @@
+HTML Extras - Pure HTML Project Essentials (Notes)
+===================================================
+
+1. <head> Project Meta & Link Tags
+----------------------------------
+- <meta name="description" content="..."> : Summary shown in search results.
+- <meta property="og:title" content="...">  : Open Graph preview title for shared links.
+- <meta property="og:description" content="..."> : Preview description for shared links.
+- <link rel="icon" href="./favicon.ico">    : Sets the browser tab icon (favicon).
+
+2. id vs. class & Jump Links
+----------------------------
+- id="name"    : Unique identifier for a single element; also enables #name jump links
+                 (e.g., <a href="#faq">Jump to FAQ</a>).
+- class="name" : Reusable group identifier shared across multiple elements.
+
+3. Modern Form Inputs & HTML5 Validation
+----------------------------------------
+- <fieldset> + <legend> : Groups related inputs inside a labeled box.
+- Input types: email, tel, number, date, url, file (with accept="..."), range, color.
+- Validation & states:
+  * required  -> Field must be filled before submitting.
+  * min / max -> Minimum and maximum numeric or date values.
+  * maxlength -> Maximum character length.
+  * readonly  -> Visible and submitted, but cannot be edited.
+  * disabled  -> Greyed out, cannot be edited, and not submitted.
+- <button type="submit"> vs <button type="reset"> vs <button type="button">.
+
+4. Interactive HTML-Only Tags
+-----------------------------
+- <details> + <summary> : Native collapsible FAQ/accordion (no JavaScript needed).
+- <progress value="80" max="100"> : Progress bar for task completion.
+- <meter value="6" min="0" max="10"> : Gauge for a measurement in a known range.
+
+5. Media, Performance, Accessibility & Entities
+-----------------------------------------------
+- <audio src="..." controls> : Native audio player.
+- loading="lazy" on <img>    : Delays loading off-screen images to improve speed.
+- aria-label="..."           : Accessible text label for screen readers (e.g., icon buttons).
+- Common entities: &copy; (©), &reg; (®), &nbsp; (space), &lt; (<), &gt; (>), &amp; (&).

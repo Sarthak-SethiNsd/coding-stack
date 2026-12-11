@@ -1,0 +1,112 @@
+<!-- HTML Extras -> important HTML-only features for real projects (no CSS/JS) -->
+<!-- id -> unique identifier for one element (also used for #section jump links) -->
+<!-- class -> reusable group name for multiple elements -->
+<!-- HTML5 form validation -> required, minlength, maxlength, min, max, readonly, disabled -->
+<!-- Interactive HTML-only tags -> <details> + <summary>, <progress>, <meter> -->
+<!-- Accessibility & performance -> aria-label, loading="lazy" -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Important HTML-only features for real projects.">  <!-- Search engine snippet -->
+    <meta property="og:title" content="HTML Extras">  <!-- Title shown when link is shared -->
+    <meta property="og:description" content="HTML-only project essentials.">  <!-- Preview description -->
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">  <!-- Browser tab icon (favicon) -->
+    <title>HTML Extras</title>
+</head>
+<body>
+    <h1 id="top">HTML Project Extras</h1>  <!-- id="top" is unique on this page -->
+    <p class="intro">Pure HTML features useful in real projects.</p>  <!-- class can be reused on other elements -->
+
+    <!-- Bookmark / Jump Link using id -->
+    <a href="#faq">Jump to FAQ section</a>
+    <hr/>
+
+    <!-- Modern HTML5 Input Types & Built-in Validation -->
+    <h2>Modern Form Inputs & Validation</h2>
+    <form action="/submit.php">
+        <fieldset>  <!-- Groups related form fields with a box -->
+            <legend>User Details</legend>  <!-- Title for the fieldset -->
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>  <!-- Validates email format -->
+            <br/><br/>
+
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone" placeholder="9876543210" maxlength="10" required>  <!-- Telephone input -->
+            <br/><br/>
+
+            <label for="age">Age (18-60):</label>
+            <input type="number" id="age" name="age" min="18" max="60" required>  <!-- Numeric range check -->
+            <br/><br/>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob">  <!-- Date picker -->
+            <br/><br/>
+
+            <label for="website">Portfolio URL:</label>
+            <input type="url" id="website" name="website" placeholder="https://example.com">  <!-- Validates URL -->
+            <br/><br/>
+
+            <label for="resume">Upload Resume:</label>
+            <input type="file" id="resume" name="resume" accept=".pdf">  <!-- File picker (accept filters file types) -->
+            <br/><br/>
+
+            <label for="skill">Skill Level:</label>
+            <input type="range" id="skill" name="skill" min="1" max="10" value="5">  <!-- Slider input -->
+            <br/><br/>
+
+            <label for="favcolor">Favorite Color:</label>
+            <input type="color" id="favcolor" name="favcolor" value="#0000ff">  <!-- Color picker -->
+            <br/><br/>
+
+            <label for="country">Country (readonly):</label>
+            <input type="text" id="country" value="India" readonly>  <!-- Cannot be edited, but submitted -->
+            <br/><br/>
+
+            <label for="code">Referral (disabled):</label>
+            <input type="text" id="code" value="NONE" disabled>  <!-- Disabled and not submitted -->
+            <br/><br/>
+
+            <button type="submit">Submit Form</button>  <!-- Submits the form -->
+            <button type="reset">Reset Form</button>  <!-- Clears all inputs -->
+        </fieldset>
+    </form>
+    <hr/>
+
+    <!-- Interactive HTML-only Elements (work without JavaScript) -->
+    <h2 id="faq">Interactive HTML-Only Elements</h2>
+    <details>  <!-- Collapsible accordion -->
+        <summary>What is HTML?</summary>  <!-- Always visible clickable heading -->
+        <p>HTML stands for HyperText Markup Language and structures web pages.</p>
+    </details>
+    <br/>
+
+    <label for="course-progress">Course Progress:</label>
+    <progress id="course-progress" value="80" max="100">80%</progress>  <!-- Shows task completion -->
+    <br/><br/>
+
+    <label for="disk">Storage Used:</label>
+    <meter id="disk" value="6" min="0" max="10">6 out of 10</meter>  <!-- Shows a measurement in a known range -->
+    <hr/>
+
+    <!-- Audio, Lazy Loading & Accessibility -->
+    <h2>Media, Performance & Accessibility</h2>
+    <audio src="https://www.w3schools.com/html/horse.mp3" controls>  <!-- Embeds audio with built-in controls -->
+        Your browser does not support the audio element.
+    </audio>
+    <br/><br/>
+
+    <img src="https://picsum.photos/200" alt="Lazy loaded sample" width="200" loading="lazy">  <!-- Defers loading until near viewport -->
+    <br/><br/>
+
+    <button type="button" aria-label="Close menu">X</button>  <!-- aria-label describes icon buttons for screen readers -->
+    <hr/>
+
+    <!-- HTML Entities & Jump Back -->
+    <p>&copy; 2026 Coding Stack &reg; | Symbols: &lt;html&gt; &amp; &nbsp; (non-breaking space)</p>
+    <a href="#top">Back to top</a>
+</body>
+</html>
