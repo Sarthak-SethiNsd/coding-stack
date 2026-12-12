@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Buildathon 2026 - Sarthak Sethi</title>
+</head>
+<body>
+    <header>
+        <h1>Student Buildathon 2026</h1>
+        <p>A 24-hour event to learn, collaborate and build something useful.</p>
+        <nav>
+            <a href="#about">About</a> |
+            <a href="#schedule">Schedule</a> |
+            <a href="#register">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About the Event</h2>
+            <img src="./buildathon-banner.jpg" alt="Students collaborating at Student Buildathon 2026" width="300">
+            <p>Join students from different backgrounds for a day of teamwork, creativity and practical learning.</p>
+
+            <h3>What to Expect</h3>
+            <ul>
+                <li>Team-based project building</li>
+                <li>Mentor guidance</li>
+                <li>Project presentations</li>
+                <li>Certificates for participants</li>
+            </ul>
+        </section>
+
+        <section id="schedule">
+            <h2>Event Details</h2>
+            <table border="1" cellpadding="6">
+                <caption>Buildathon schedule</caption>
+                <thead>
+                    <tr>
+                        <th>Activity</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Registration</td>
+                        <td>9:00 AM</td>
+                    </tr>
+                    <tr>
+                        <td>Opening session</td>
+                        <td>10:00 AM</td>
+                    </tr>
+                    <tr>
+                        <td>Building begins</td>
+                        <td>11:00 AM</td>
+                    </tr>
+                    <tr>
+                        <td>Project presentations</td>
+                        <td>Next day, 9:00 AM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="register">
+            <h2>Register Now</h2>
+            <form action="#">
+                <label for="fullname">Full name:</label><br/>
+                <input type="text" id="fullname" name="fullname" required>
+                <br/><br/>
+
+                <label for="email">Email address:</label><br/>
+                <input type="email" id="email" name="email" required>
+                <br/><br/>
+
+                <label for="college">College / Institution:</label><br/>
+                <input type="text" id="college" name="college" required>
+                <br/><br/>
+
+                <label for="year">Current year of study:</label><br/>
+                <select id="year" name="year" required>
+                    <option value="">Select your year</option>
+                    <option value="1st">1st Year</option>
+                    <option value="2nd">2nd Year</option>
+                    <option value="3rd">3rd Year</option>
+                    <option value="4th">4th Year</option>
+                </select>
+                <br/><br/>
+
+                <fieldset>
+                    <legend>Participation mode</legend>
+                    <label for="individual">
+                        <input type="radio" id="individual" name="mode" value="Individual" required> Individual
+                    </label>
+                    <label for="team">
+                        <input type="radio" id="team" name="mode" value="Team"> Team
+                    </label>
+                </fieldset>
+                <br/>
+
+                <label for="notes">Anything you would like us to know?</label><br/>
+                <textarea id="notes" name="notes" rows="4" cols="30"></textarea>
+                <br/><br/>
+
+                <label for="terms">
+                    <input type="checkbox" id="terms" name="terms" required> I agree to the event terms.
+                </label>
+                <br/><br/>
+
+                <input type="submit" value="Submit Registration">
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Student Buildathon</p>
+        <a href="https://sarthak-portfolio-website-nine.vercel.app/" target="_blank">Contact the organisers</a>
+    </footer>
+</body>
+</html>
