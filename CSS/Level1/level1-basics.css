@@ -1,0 +1,221 @@
+/* ==========================================================================
+   CSS Level 1 - Syntax, Colors, Selectors & Specificity
+   Syntax: selector { property: value; }
+   - selector : targets which HTML element(s) to style
+   - property : what visual aspect to change (e.g., color, background-color)
+   - value    : the setting applied to that property
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. UNIVERSAL SELECTOR (*)
+   - Targets EVERY element on the page.
+   - Lowest specificity (0).
+   -------------------------------------------------------------------------- */
+* {
+    font-family: Arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2. ELEMENT / TAG SELECTOR
+   - Targets all elements of a given HTML tag name.
+   - Specificity: (0, 0, 1) -> higher than *, lower than .class and #id.
+   -------------------------------------------------------------------------- */
+h1 {
+    color: #1a237e;               /* color property: sets the foreground/text color */
+    background-color: #e8eaf6;    /* background-color property: sets the element's background */
+}
+
+p {
+    color: #222222;
+}
+
+/* --------------------------------------------------------------------------
+   3. EXTERNAL CSS & CASCADE PRIORITY DEMO
+   - Priority order of CSS inclusion methods (at equal specificity):
+     Inline CSS > Internal CSS / External CSS (whichever is declared LAST wins)
+   -------------------------------------------------------------------------- */
+.external-only {
+    color: darkgreen;
+    background-color: #e8f5e9;
+}
+
+.cascade-demo {
+    color: royalblue;             /* Overrides Internal CSS because <link> is placed after <style> */
+    background-color: #f0f4ff;
+}
+
+/* --------------------------------------------------------------------------
+   4. COLOR SYSTEMS: NAMED, RGB, AND HEX
+   - color            -> sets text (foreground) color
+   - background-color -> sets background fill color behind content & padding
+   - Named colors     -> predefined English names (e.g., red, teal, white)
+   - RGB              -> rgb(red, green, blue), each channel from 0 to 255
+                         rgb(0, 0, 0) = black | rgb(255, 255, 255) = white
+   - Hexadecimal      -> #RRGGBB, base-16 pairs from 00 (0) to FF (255)
+                         #000000 = black | #ffffff = white | #ff0000 = red
+   -------------------------------------------------------------------------- */
+.color-named {
+    color: white;
+    background-color: teal;
+}
+
+.color-rgb {
+    color: rgb(255, 255, 255);        /* Pure white */
+    background-color: rgb(52, 152, 219); /* Blue */
+}
+
+.color-hex {
+    color: #ffffff;                   /* Pure white */
+    background-color: #2ecc71;        /* Emerald green */
+}
+
+/* --------------------------------------------------------------------------
+   5. ID SELECTOR (#id) vs CLASS SELECTOR (.class)
+   - ID Selector (#name):
+     * Targets ONE unique element with id="name".
+     * WHY NOT use the same id for multiple elements?
+       1. HTML rules require every id on a page to be unique.
+       2. JavaScript (document.getElementById) only grabs the first match.
+       3. Anchor links (#section) jump to a single unique target.
+       4. IDs have very high specificity, making overrides harder later.
+     * Use class (.name) instead whenever you want to style multiple elements!
+   -------------------------------------------------------------------------- */
+#unique-banner {
+    color: #ffffff;
+    background-color: #6a1b9a;
+}
+
+.shared-card {
+    color: #333333;
+    background-color: #fce4ec;
+}
+
+/* --------------------------------------------------------------------------
+   6. SELECTOR PRIORITY (SPECIFICITY)
+   - Order from highest to lowest priority:
+     1. Inline style="... "     (highest)
+     2. ID selector (#id)
+     3. Class selector (.class)
+     4. Element selector (p, h1)
+     5. Universal selector (*)  (lowest)
+   -------------------------------------------------------------------------- */
+#winner-id {
+    color: #ffffff;
+    background-color: #b71c1c;    /* Wins over .battle-class and p */
+}
+
+.battle-class {
+    color: #000000;
+    background-color: #ffeb3b;    /* Would beat p, but loses to #winner-id */
+}
+
+/* --------------------------------------------------------------------------
+   7. GROUPING SELECTOR (selector1, selector2)
+   - Applies the same declarations to multiple selectors at once.
+   -------------------------------------------------------------------------- */
+.color-named,
+.color-rgb,
+.color-hex,
+#unique-banner,
+.shared-card,
+#winner-id {
+    padding: 8px 12px;
+    margin: 6px 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. TEXT ALIGNMENT (text-align)
+   - Controls horizontal alignment of inline content inside a block element.
+   - Values: left | right | center | justify
+   -------------------------------------------------------------------------- */
+.align-left    { text-align: left; }
+.align-center  { text-align: center; }
+.align-right   { text-align: right; }
+.align-justify {
+    text-align: justify;          /* Stretches spaces so left & right edges align */
+    background-color: #f5f5f5;
+    padding: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   9. TEXT DECORATION (text-decoration)
+   - Adds or removes decorative lines on text.
+   - Sub-properties:
+     * text-decoration-line  : none | underline | overline | line-through
+     * text-decoration-style : solid | double | dotted | dashed | wavy
+     * text-decoration-color : any valid CSS color (named, rgb, hex)
+   - Shorthand: text-decoration: <line> <style> <color>;
+   -------------------------------------------------------------------------- */
+.decor-underline {
+    text-decoration: underline solid crimson;
+}
+
+.decor-overline {
+    text-decoration: overline dashed navy;
+}
+
+.decor-line-through {
+    text-decoration: line-through double darkgreen;
+}
+
+.decor-wavy {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: #8e24aa;
+}
+
+.decor-none {
+    text-decoration: none;        /* Commonly used to remove default <a> underline */
+    color: #0d47a1;
+}
+
+/* --------------------------------------------------------------------------
+   10. FONT WEIGHT (font-weight)
+   - Controls thickness/boldness of characters.
+   - Keywords: normal (400), bold (700), bolder, lighter
+   - Numeric scale: 100 (thin) to 900 (black/heavy), depending on font support
+   -------------------------------------------------------------------------- */
+.weight-light  { font-weight: 300; }
+.weight-normal { font-weight: normal; }   /* Equivalent to 400 */
+.weight-bold   { font-weight: bold; }     /* Equivalent to 700 */
+.weight-heavy  { font-weight: 900; }
+
+/* --------------------------------------------------------------------------
+   11. FONT FAMILY (font-family)
+   - Specifies a prioritized list (fallback stack) of fonts.
+   - Multi-word font names must be wrapped in quotes ("Times New Roman").
+   - Always end with a generic family: serif | sans-serif | monospace
+   -------------------------------------------------------------------------- */
+.family-serif { font-family: Georgia, "Times New Roman", serif; }
+.family-sans  { font-family: Arial, Helvetica, sans-serif; }
+.family-mono  { font-family: "Courier New", Courier, monospace; }
+
+/* --------------------------------------------------------------------------
+   12. CSS UNITS (Absolute: px)
+   - px (pixels) -> Fixed absolute unit (96px = 1 inch).
+   - Commonly used for font-size, spacing, and dimensions.
+   -------------------------------------------------------------------------- */
+.unit-px-small  { font-size: 14px; }
+.unit-px-medium { font-size: 20px; }
+.unit-px-large  { font-size: 28px; }
+
+/* --------------------------------------------------------------------------
+   13. LINE HEIGHT (line-height)
+   - Controls the height of a line box (vertical spacing between lines of text).
+   - Values: normal | unitless multiplier (e.g., 1.8) | px value (e.g., 32px)
+   -------------------------------------------------------------------------- */
+.line-height-demo {
+    line-height: 32px;            /* Adds breathing room between wrapped lines */
+    background-color: #eef2f7;
+    padding: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   14. TEXT TRANSFORM (text-transform)
+   - Controls capitalization of text without changing the HTML content.
+   - Values: uppercase | lowercase | capitalize | none
+   -------------------------------------------------------------------------- */
+.transform-upper { text-transform: uppercase; }
+.transform-lower { text-transform: lowercase; }
+.transform-cap   { text-transform: capitalize; }
+.transform-none  { text-transform: none; }

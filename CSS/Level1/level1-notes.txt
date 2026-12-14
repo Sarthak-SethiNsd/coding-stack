@@ -1,0 +1,87 @@
+Level 1 - CSS Basics, Colors, Selectors & Typography (Complete Notes)
+=======================================================================
+
+1. What is CSS? & Basic Syntax
+------------------------------
+- CSS stands for Cascading Style Sheets.
+- It controls the visual presentation (colors, fonts, spacing, layout) of HTML.
+- Basic syntax:
+  selector {
+      property: value;
+  }
+- Comments in CSS use /* ... */ (ignored by the browser).
+
+2. Three Ways to Include CSS & Priority (Cascade)
+-------------------------------------------------
+1. Inline CSS   -> style="..." attribute directly on an HTML tag.
+2. Internal CSS -> <style>...</style> block inside <head>.
+3. External CSS -> <link rel="stylesheet" href="style.css"> in <head>
+                   (keeps CSS completely separate from HTML, no <style> needed).
+
+- Priority at equal specificity:
+  Inline CSS > Internal CSS / External CSS (whichever is declared LAST wins).
+
+3. Color & Background-Color
+---------------------------
+- color            -> Sets the foreground / text color of an element.
+- background-color -> Sets the background fill color behind content & padding.
+
+Color Systems:
+- Named Colors -> Predefined names like red, navy, teal, white.
+- RGB          -> rgb(red, green, blue) with each channel from 0 to 255.
+                  * rgb(0, 0, 0) = black | rgb(255, 255, 255) = white
+- Hexadecimal  -> #RRGGBB using base-16 pairs from 00 (0) to FF (255).
+                  * #000000 = black | #ffffff = white | #ff0000 = red
+
+4. CSS Selectors & Specificity
+------------------------------
+- Universal Selector (*)     -> Targets every element on the page.
+- Element Selector (p, h1)   -> Targets all elements of a given HTML tag.
+- ID Selector (#id)          -> Targets ONE unique element with id="...".
+- Class Selector (.class)    -> Targets ALL elements sharing class="...".
+- Grouping Selector (a, b)   -> Applies the same styles to multiple selectors.
+
+Why NOT use the same id for multiple elements?
+- HTML requires every id on a page to be unique.
+- JavaScript (getElementById) only selects the first match.
+- Anchor links (#section) expect a single target.
+- IDs carry high specificity, making future overrides harder.
+- Use class (.name) instead whenever multiple elements share styles.
+
+Specificity Priority (highest to lowest):
+  Inline style > ID (#id) > Class (.class) > Element (p, h1) > Universal (*)
+
+5. Text Alignment & Text Decoration
+-----------------------------------
+- text-align: left | right | center | justify
+  Controls horizontal alignment of inline text inside a block element.
+
+- text-decoration: <line> <style> <color>;
+  * text-decoration-line  : none | underline | overline | line-through
+  * text-decoration-style : solid | double | dotted | dashed | wavy
+  * text-decoration-color : named, rgb(), or hex color
+  * text-decoration: none is commonly used to remove default <a> underlines.
+
+6. Font Weight & Font Family
+----------------------------
+- font-weight:
+  * Keywords: normal (400), bold (700), bolder, lighter
+  * Numeric : 100 (thin) to 900 (extra bold)
+
+- font-family:
+  * Prioritized fallback list, e.g.: Georgia, "Times New Roman", serif;
+  * Multi-word font names must be in quotes.
+  * Always end with a generic family (serif, sans-serif, monospace).
+
+7. Units (Absolute: px)
+-----------------------
+- px (pixels) -> Fixed absolute unit (96px = 1 inch).
+- Used for font-size (e.g., font-size: 20px;), spacing, and dimensions.
+
+8. Line Height & Text Transform
+-------------------------------
+- line-height: normal | 1.8 | 32px
+  Controls vertical spacing between lines of text in a block.
+
+- text-transform: uppercase | lowercase | capitalize | none
+  Changes text capitalization visually without editing the HTML text.

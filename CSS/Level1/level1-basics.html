@@ -1,0 +1,138 @@
+<!-- CSS = Cascading Style Sheets (controls styling, colors, layout, and appearance) -->
+<!-- Basic CSS Syntax: selector { property: value; } -->
+<!-- 3 Ways to Include CSS:
+     1. Inline CSS   -> style="..." attribute directly on an HTML element
+     2. Internal CSS -> <style>...</style> block inside <head>
+     3. External CSS -> <link rel="stylesheet" href="style.css"> (no style tag/attr in HTML) -->
+<!-- Priority (Cascade) at equal specificity:
+     Inline CSS > Internal / External CSS (whichever appears last in <head> wins) -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Level 1 - Basics, Colors &amp; Selectors</title>
+
+    <!-- 2. Internal CSS (uses <style> tag inside <head>) -->
+    <style>
+        /* CSS Comment syntax: ignored by the browser, used for notes */
+
+        /* Element / Tag Selector: targets all matching tags */
+        h2 {
+            color: navy;                 /* Sets text color using a named color */
+            background-color: #e8f0fe;   /* Sets background color using Hex (#RRGGBB) */
+        }
+
+        /* Priority Demo: Internal vs External (same selector, equal specificity) */
+        .cascade-demo {
+            color: darkorange;           /* Declared BEFORE external link -> overridden by style.css */
+        }
+    </style>
+
+    <!-- 3. External CSS (excluding <style> from HTML; links a separate .css file) -->
+    <!-- Placed AFTER <style>, so at equal specificity, rules in style.css override Internal CSS -->
+    <link rel="stylesheet" href="level1-basics.css">
+</head>
+<body>
+    <!-- ================= 1. THREE WAYS TO INCLUDE CSS & PRIORITY ================= -->
+    <h1>CSS Level 1: Syntax, Colors &amp; Selectors</h1>
+
+    <!-- 1. Inline CSS (highest priority among the 3 inclusion methods) -->
+    <p style="color: crimson; background-color: #fff3cd;">
+        1. Inline CSS: Styled directly with the <code>style</code> attribute (highest priority).
+    </p>
+
+    <h2>2. Internal CSS: Styled via &lt;style&gt; in &lt;head&gt;</h2>
+
+    <p class="external-only">
+        3. External CSS: Styled via <code>style.css</code> using <code>&lt;link&gt;</code> (no &lt;style&gt; in HTML).
+    </p>
+
+    <!-- Priority / Cascade Demo -->
+    <p class="cascade-demo">
+        Cascade Demo (Internal vs External): External wins here because &lt;link&gt; comes after &lt;style&gt;.
+    </p>
+    <p class="cascade-demo" style="color: purple;">
+        Cascade Demo (Inline vs External/Internal): Inline wins over both!
+    </p>
+
+    <hr>
+
+    <!-- ================= 2. COLOR & BACKGROUND-COLOR (NAMED, RGB, HEX) ================= -->
+    <div class="color-named">
+        Named Colors: <code>color: white;</code> | <code>background-color: teal;</code>
+    </div>
+
+    <div class="color-rgb">
+        RGB Colors: <code>color: rgb(255, 255, 255);</code> | <code>background-color: rgb(52, 152, 219);</code>
+    </div>
+
+    <div class="color-hex">
+        Hex Colors: <code>color: #ffffff;</code> | <code>background-color: #2ecc71;</code>
+    </div>
+
+    <hr>
+
+    <!-- ================= 3. SELECTORS & SPECIFICITY ================= -->
+    <!-- ID Selector (#id): must be UNIQUE on the page (do NOT reuse the same id on multiple elements) -->
+    <p id="unique-banner">
+        ID Selector (<code>#unique-banner</code>): Used for one unique element on the page.
+    </p>
+
+    <!-- Class Selector (.class): REUSABLE across multiple elements -->
+    <p class="shared-card">Class Selector (<code>.shared-card</code>) - Card 1</p>
+    <p class="shared-card">Class Selector (<code>.shared-card</code>) - Card 2</p>
+
+    <!-- Specificity Battle: #id > .class > element > * -->
+    <p id="winner-id" class="battle-class">
+        Specificity Demo: Has element (<code>p</code>), class (<code>.battle-class</code>), and ID (<code>#winner-id</code>) — ID wins!
+    </p>
+
+    <hr>
+
+    <!-- ================= 4. TEXT ALIGNMENT & TEXT DECORATION ================= -->
+    <h3 class="align-left">Text Align: Left (default for LTR)</h3>
+    <h3 class="align-center">Text Align: Center</h3>
+    <h3 class="align-right">Text Align: Right</h3>
+    <p class="align-justify">
+        Text Align: Justify stretches each line so both the left and right edges align cleanly across a paragraph block, just like in newspapers and books.
+    </p>
+
+    <!-- Text Decoration: line types, styles, and colors -->
+    <p class="decor-underline">Underline (solid crimson)</p>
+    <p class="decor-overline">Overline (dashed navy)</p>
+    <p class="decor-line-through">Line-through (double darkgreen)</p>
+    <p class="decor-wavy">Underline (wavy purple)</p>
+    <a href="#" class="decor-none">Link with text-decoration: none (removes default underline)</a>
+
+    <hr>
+
+    <!-- ================= 5. FONT WEIGHT, FONT FAMILY & UNITS ================= -->
+    <p class="weight-light">Font Weight: 300 (light)</p>
+    <p class="weight-normal">Font Weight: normal (400)</p>
+    <p class="weight-bold">Font Weight: bold (700)</p>
+    <p class="weight-heavy">Font Weight: 900 (extra bold)</p>
+
+    <p class="family-serif">Font Family: Georgia, "Times New Roman", serif</p>
+    <p class="family-sans">Font Family: Arial, Helvetica, sans-serif</p>
+    <p class="family-mono">Font Family: "Courier New", Courier, monospace</p>
+
+    <!-- CSS Units (Absolute Unit: px) -->
+    <p class="unit-px-small">Absolute Unit: font-size: 14px</p>
+    <p class="unit-px-medium">Absolute Unit: font-size: 20px</p>
+    <p class="unit-px-large">Absolute Unit: font-size: 28px</p>
+
+    <hr>
+
+    <!-- ================= 6. LINE HEIGHT & TEXT TRANSFORM ================= -->
+    <p class="line-height-demo">
+        Line Height (<code>line-height: 32px;</code>): Controls the vertical spacing between lines of text inside a paragraph, making multi-line blocks much easier to read.
+    </p>
+
+    <p class="transform-upper">text-transform: uppercase (all letters capital)</p>
+    <p class="transform-lower">TEXT-TRANSFORM: LOWERCASE (ALL LETTERS SMALL)</p>
+    <p class="transform-cap">text-transform: capitalize (first letter of each word capital)</p>
+    <p class="transform-none">text-transform: none (keeps original casing)</p>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!-- CSS Level 1 - Practice Set (Q1-Q6) -->
+<!-- Covers: #id, .class, Inline vs Internal vs External priority, text-align, text-transform, font-family, and px units -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Level 1 - Practice Set</title>
+
+    <!-- Q3 (Part 2): Internal CSS sets button background to blue -->
+    <style>
+        button {
+            background-color: blue;
+            color: white;
+        }
+    </style>
+
+    <!-- Q3 (Part 1): External CSS sets button background to green -->
+    <!-- Placed after <style>, so External overrides Internal, while Inline overrides both -->
+    <link rel="stylesheet" href="level1-practice.css">
+</head>
+<body>
+    <!-- ================= PRACTICE SET 1 ================= -->
+    <!-- Q1: Simple div with id="box" and background-color: blue -->
+    <div id="box">
+        Q1: This is a div with id="box" and a blue background.
+    </div>
+
+    <!-- Q2: Three headings (h1, h2, h3) sharing class="heading" with color: red -->
+    <h1 class="heading">Q2: Heading 1 (.heading)</h1>
+    <h2 class="heading">Q2: Heading 2 (.heading)</h2>
+    <h3 class="heading">Q2: Heading 3 (.heading)</h3>
+
+    <!-- Q3 (Part 3): Inline style sets button background to pink (highest priority -> pink wins) -->
+    <button style="background-color: pink; color: black;">Q3: Click Me (Inline Pink Wins)</button>
+    <button>Q3: Click Me (External Green Wins over Internal Blue)</button>
+
+    <hr>
+
+    <!-- ================= PRACTICE SET 2 ================= -->
+    <!-- Q4: Centered heading with all text capitalized -->
+    <h1 class="practice-title">q4: centered heading with capitalized text</h1>
+
+    <!-- Q5: Entire document uses Times New Roman (applied via * in style.css) -->
+    <p>Q5: All text in this document uses "Times New Roman" via the universal selector (*).</p>
+
+    <!-- Q6: Nested divs (#outer = 25px, #inner = 10px) -->
+    <div id="outer">
+        outer (25px)
+        <div id="inner">
+            inner (10px)
+        </div>
+    </div>
+</body>
+</html>
