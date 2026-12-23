@@ -1,0 +1,67 @@
+Level 2 - CSS Box Model, Display, Visibility & Alpha Channel (Complete Notes)
+=============================================================================
+
+1. The CSS Box Model
+--------------------
+Every HTML element is treated as a rectangular box made of 4 layers
+(from inside to outside):
+  1. Content -> Controlled by width and height.
+  2. Padding -> Space INSIDE the border, around content (shares background).
+  3. Border  -> Visible line wrapping content + padding.
+  4. Margin  -> Transparent space OUTSIDE the border, between elements.
+
+2. Height, Width & Text Alignment
+---------------------------------
+- width  : Sets horizontal size of the content area (e.g., width: 300px;).
+- height : Sets vertical size of the content area (e.g., height: 60px;).
+- text-align (left | center | right) aligns inline text relative to the
+  element's own width box, not the whole browser viewport.
+
+3. Border & Border-Radius
+-------------------------
+- Individual properties:
+  * border-width : thickness (e.g., 2px)
+  * border-style : solid | dashed | dotted | double | none
+  * border-color : named, rgb(), or hex color
+- Shorthand:
+  border: <width> <style> <color>;   (e.g., border: 4px dashed #1565c0;)
+
+- border-radius (rounds corners):
+  * px value (e.g., 15px)           -> Rounded corners on any box.
+  * 50% on a square (w === h)       -> Perfect circle.
+  * 50% on a rectangle (w !== h)    -> Oval / ellipse shape.
+
+4. Padding & Margin Shorthands
+------------------------------
+Both padding and margin follow the exact same shorthand patterns:
+- Individual sides:
+  padding-top / padding-right / padding-bottom / padding-left
+  margin-top  / margin-right  / margin-bottom  / margin-left
+- 1 value  -> All 4 sides (e.g., padding: 20px;)
+- 2 values -> Top & Bottom | Left & Right (e.g., padding: 10px 30px;)
+- 4 values -> Clockwise: Top | Right | Bottom | Left
+              (e.g., margin: 8px 16px 24px 32px;)
+
+5. Display Property
+-------------------
+display: inline | block | inline-block | none
+- inline       -> Takes only the space required by content; ignores width,
+                  height, and top/bottom margin.
+- block        -> Takes the full available width and starts on a new line.
+- inline-block -> Flows inline like inline, but respects width, height,
+                  margin, and padding.
+- none         -> Completely removes the element (and its space) from the
+                  document flow.
+
+6. visibility: hidden vs display: none
+--------------------------------------
+- visibility: hidden -> Hides the element visually, BUT its space remains
+                        reserved in the layout.
+- display: none      -> Hides the element AND collapses its space from the
+                        document flow.
+
+7. Alpha Channel (rgba)
+-----------------------
+- rgba(red, green, blue, alpha) adds transparency to a color.
+- alpha ranges from 0 (completely transparent) to 1 (completely opaque),
+  e.g., rgba(255, 0, 0, 0.5) for 50% transparent red.

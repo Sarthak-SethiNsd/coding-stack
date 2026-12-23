@@ -1,0 +1,48 @@
+<!-- CSS Level 2 - Practice Set 3 & Practice Set 4 -->
+<!-- Practice Set 3:
+     Q1: 100px x 100px green circle div (border-radius: 50%)
+     Q2: Amazon-style navbar (height: 60px, #0f1111, amazon.in 25px #f08804, 200px link gap, search + #f08804 button)
+     Practice Set 4:
+     Q1: Header (with navbar), Content area (3 divs of 100px x 100px), Footer
+     Q2: Borders on all 3 divs
+     Q3: Different background-color on each div with opacity 0.5 (rgba)
+     Q4: Appropriate height for the content area -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Level 2 - Practice Set 3 &amp; 4</title>
+    <link rel="stylesheet" href="level2-practice.css">
+</head>
+<body>
+    <!-- ================= PRACTICE SET 4: HEADER (WITH PRACTICE SET 3 Q2 NAVBAR) ================= -->
+    <header>
+        <div id="navbar">
+            <a id="logo" href="#">amazon.in</a>
+            <a href="#">Account</a>
+            <a href="#">My Cart</a>
+            <a href="#">Contact Us</a>
+            <input type="text" placeholder="search Amazon.in">
+            <button>Search</button>
+        </div>
+    </header>
+
+    <!-- ================= PRACTICE SET 4: CONTENT AREA ================= -->
+    <main id="content">
+        <!-- Practice Set 3 Q1: 100px x 100px green circle -->
+        <div id="green-circle">Q1 Circle</div>
+
+        <!-- Practice Set 4 Q1-Q3: 3 divs (100px x 100px) with borders and rgba(..., 0.5) -->
+        <div class="content-box box1">Box 1</div>
+        <div class="content-box box2">Box 2</div>
+        <div class="content-box box3">Box 3</div>
+    </main>
+
+    <!-- ================= PRACTICE SET 4: FOOTER ================= -->
+    <footer>
+        Made with &hearts; by Amazon | &copy; 1996-2026, Amazon.com, Inc.
+    </footer>
+</body>
+</html>

@@ -1,0 +1,200 @@
+/* ==========================================================================
+   CSS Level 2 - Box Model, Border Radius, Display, Visibility & Alpha Channel
+   Box Model = Content + Padding + Border + Margin
+   - width / height : size of the content area (by default)
+   - padding        : space INSIDE the border, around content (shares background)
+   - border         : visible line wrapping content + padding
+   - margin         : transparent space OUTSIDE the border, between elements
+   ========================================================================== */
+
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   1. HEIGHT, WIDTH & TEXT-ALIGN INSIDE A BOX
+   - text-align aligns text relative to the element's own width box.
+   -------------------------------------------------------------------------- */
+.box-align-left,
+.box-align-center,
+.box-align-right {
+    width: 300px;
+    height: 60px;
+    background-color: #dbeafe;
+    border: 2px solid #1d4ed8;
+    margin: 8px 0;
+    padding: 8px;
+}
+
+.box-align-left   { text-align: left; }
+.box-align-center { text-align: center; }
+.box-align-right  { text-align: right; }
+
+/* --------------------------------------------------------------------------
+   2. BORDER SHORTHAND & BORDER-RADIUS
+   - Individual: border-width, border-style, border-color
+   - Shorthand : border: <width> <style> <color>;
+   - border-radius:
+     * px value (e.g., 15px) -> rounds corners
+     * 50% on a square (width === height) -> perfect circle
+     * 50% on a rectangle (width !== height) -> oval / ellipse
+   -------------------------------------------------------------------------- */
+.border-shorthand {
+    width: 360px;
+    padding: 12px;
+    background-color: #e0f2fe;
+    border: 4px dashed #1565c0;   /* width | style | color */
+    margin-bottom: 14px;
+}
+
+.radius-px,
+.radius-circle,
+.radius-oval {
+    display: inline-block;
+    text-align: center;
+    color: #ffffff;
+    border: 3px solid #111827;
+    margin-right: 14px;
+    vertical-align: middle;
+}
+
+/* Case 1: Rounded corners using px */
+.radius-px {
+    width: 140px;
+    height: 90px;
+    line-height: 90px;
+    background-color: #7c3aed;
+    border-radius: 15px;
+}
+
+/* Case 2: Square + 50% -> Circle (equal width & height, no extra vertical padding) */
+.radius-circle {
+    width: 110px;
+    height: 110px;
+    line-height: 110px;
+    background-color: #059669;
+    border-radius: 50%;
+}
+
+/* Case 3: Rectangle + 50% -> Oval / Ellipse */
+.radius-oval {
+    width: 180px;
+    height: 90px;
+    line-height: 90px;
+    background-color: #d97706;
+    border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   3. PADDING & MARGIN SHORTHANDS
+   - 1 value : all 4 sides               -> padding: 20px;
+   - 2 values: top/bottom | left/right   -> padding: 10px 30px;
+   - 4 values: top | right | bottom | left (clockwise)
+   -------------------------------------------------------------------------- */
+.margin-canvas {
+    background-color: #fef3c7;    /* Amber tint makes outer margins clearly visible */
+    border: 2px dashed #b45309;
+    padding: 4px;
+}
+
+.pad-1val {
+    background-color: #bbf7d0;
+    border: 2px solid #15803d;
+    padding: 20px;                /* top=20, right=20, bottom=20, left=20 */
+    margin: 20px;                 /* top=20, right=20, bottom=20, left=20 */
+}
+
+.pad-2val {
+    background-color: #bfdbfe;
+    border: 2px solid #1d4ed8;
+    padding: 10px 30px;           /* top/bottom=10px, left/right=30px */
+    margin: 12px 40px;            /* top/bottom=12px, left/right=40px */
+}
+
+.pad-4val {
+    background-color: #fbcfe8;
+    border: 2px solid #be185d;
+    padding: 5px 15px 25px 35px;  /* top=5, right=15, bottom=25, left=35 */
+    margin: 8px 16px 24px 32px;   /* top=8, right=16, bottom=24, left=32 */
+}
+
+/* --------------------------------------------------------------------------
+   4. DISPLAY PROPERTY (inline, block, inline-block, none)
+   - inline       : takes only content width; ignores width, height, and top/bottom margin
+   - block        : takes full available width; always starts on a new line
+   - inline-block : flows inline like inline, but respects width, height, margin, padding
+   - none         : completely removes element (and its space) from document flow
+   -------------------------------------------------------------------------- */
+.display-inline {
+    display: inline;
+    background-color: #fde68a;
+    border: 2px solid #b45309;
+    padding: 4px 8px;
+}
+
+.display-block {
+    display: block;
+    background-color: #c7d2fe;
+    border: 2px solid #3730a3;
+    padding: 8px;
+    margin: 10px 0;
+}
+
+.display-inline-block {
+    display: inline-block;
+    width: 140px;
+    height: 60px;
+    background-color: #a7f3d0;
+    border: 2px solid #047857;
+    margin: 8px;
+    padding: 8px;
+}
+
+.display-none {
+    display: none;                /* Hidden AND occupies 0 space in layout */
+    background-color: #fecaca;
+}
+
+/* --------------------------------------------------------------------------
+   5. VISIBILITY: HIDDEN vs DISPLAY: NONE
+   - visibility: hidden -> hides the element visually, BUT reserves its space.
+   - display: none      -> hides the element AND removes its reserved space.
+   -------------------------------------------------------------------------- */
+.vis-box {
+    display: inline-block;
+    width: 140px;
+    height: 60px;
+    background-color: #e9d5ff;
+    border: 2px solid #6b21a8;
+    padding: 6px;
+    margin-right: 8px;
+    vertical-align: top;
+}
+
+.vis-hidden {
+    visibility: hidden;           /* Invisible, yet Box 3 stays shifted to the right */
+}
+
+/* --------------------------------------------------------------------------
+   6. ALPHA CHANNEL: rgba(r, g, b, a)
+   - a (alpha) ranges from 0 (fully transparent) to 1 (fully opaque).
+   -------------------------------------------------------------------------- */
+.alpha-row {
+    background-color: #f3f4f6;
+    padding: 10px;
+}
+
+.alpha-box {
+    display: inline-block;
+    width: 150px;
+    height: 60px;
+    padding: 10px;
+    margin: 6px 8px 6px 0;
+    border: 2px solid #111827;
+    font-weight: bold;
+}
+
+.alpha-25  { background-color: rgba(255, 0, 0, 0.25); }
+.alpha-50  { background-color: rgba(255, 0, 0, 0.50); }
+.alpha-75  { background-color: rgba(255, 0, 0, 0.75); color: #ffffff; }
+.alpha-100 { background-color: rgba(255, 0, 0, 1.00); color: #ffffff; }

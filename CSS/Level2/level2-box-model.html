@@ -1,0 +1,76 @@
+<!-- CSS Level 2 - Box Model, Border Radius, Display, Visibility & Alpha Channel -->
+<!-- Box Model layers (inside to outside): Content -> Padding -> Border -> Margin -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Level 2 - Box Model, Display &amp; Alpha</title>
+    <link rel="stylesheet" href="level2-box-model.css">
+</head>
+<body>
+    <h1>CSS Level 2: Box Model, Display &amp; Alpha Channel</h1>
+
+    <!-- ================= 1. HEIGHT, WIDTH & TEXT-ALIGN IN A BOX ================= -->
+    <h2>1. Height, Width &amp; Text Alignment Inside a Box</h2>
+    <div class="box-align-left">text-align: left (inside 300px × 60px)</div>
+    <div class="box-align-center">text-align: center (inside 300px × 60px)</div>
+    <div class="box-align-right">text-align: right (inside 300px × 60px)</div>
+
+    <hr>
+
+    <!-- ================= 2. BORDER SHORTHAND & BORDER-RADIUS ================= -->
+    <h2>2. Border Shorthand &amp; Border Radius (px, Circle, Oval)</h2>
+    <!-- Border shorthand: border: width style color; -->
+    <div class="border-shorthand">
+        Border Shorthand: <code>border: 4px dashed #1565c0;</code>
+    </div>
+
+    <!-- 3 distinct border-radius demos -->
+    <div class="radius-px">Rounded (15px)</div>
+    <div class="radius-circle">Circle (50%)</div>
+    <div class="radius-oval">Oval (50%)</div>
+
+    <hr>
+
+    <!-- ================= 3. PADDING & MARGIN SHORTHANDS ================= -->
+    <h2>3. Padding &amp; Margin (Visualized with Background Colors)</h2>
+    <!-- Outer wrapper background shows the margin space around the inner box -->
+    <div class="margin-canvas">
+        <div class="pad-1val">Padding 1-val (<code>20px</code>) | Margin 1-val (<code>20px</code>)</div>
+        <div class="pad-2val">Padding 2-val (<code>10px 30px</code>) | Margin 2-val (<code>12px 40px</code>)</div>
+        <div class="pad-4val">Padding 4-val (<code>5px 15px 25px 35px</code>) | Margin 4-val (<code>8px 16px 24px 32px</code>)</div>
+    </div>
+
+    <hr>
+
+    <!-- ================= 4. DISPLAY PROPERTY ================= -->
+    <h2>4. Display: inline, block, inline-block, none</h2>
+    <div class="display-inline">inline 1</div>
+    <div class="display-inline">inline 2</div>
+    <div class="display-block">block (takes full available width)</div>
+    <div class="display-inline-block">inline-block 1 (140px × 60px)</div>
+    <div class="display-inline-block">inline-block 2 (140px × 60px)</div>
+    <div class="display-none">display: none (removed from flow)</div>
+
+    <hr>
+
+    <!-- ================= 5. VISIBILITY: HIDDEN vs DISPLAY: NONE ================= -->
+    <h2>5. visibility: hidden vs display: none</h2>
+    <div class="vis-box">Box 1 (visible)</div>
+    <div class="vis-box vis-hidden">Box 2 (visibility: hidden — space reserved!)</div>
+    <div class="vis-box">Box 3 (stays after reserved gap)</div>
+
+    <hr>
+
+    <!-- ================= 6. ALPHA CHANNEL (rgba) ================= -->
+    <h2>6. Alpha Channel: rgba(r, g, b, a)</h2>
+    <div class="alpha-row">
+        <div class="alpha-box alpha-25">rgba(255, 0, 0, 0.25)</div>
+        <div class="alpha-box alpha-50">rgba(255, 0, 0, 0.50)</div>
+        <div class="alpha-box alpha-75">rgba(255, 0, 0, 0.75)</div>
+        <div class="alpha-box alpha-100">rgba(255, 0, 0, 1.00)</div>
+    </div>
+</body>
+</html>

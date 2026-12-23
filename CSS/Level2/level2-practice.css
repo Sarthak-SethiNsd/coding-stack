@@ -1,0 +1,81 @@
+/* ==========================================================================
+   CSS Level 2 - Practice Set 3 & 4 Stylesheet
+   ========================================================================== */
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Practice Set 3 Q2: Amazon-style Navbar */
+#navbar {
+    height: 60px;
+    background-color: #0f1111;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+}
+
+#logo {
+    color: #f08804;
+    font-size: 25px;
+}
+
+#navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-right: 200px;          /* 200px gap specified in Practice Set 3 Q2 */
+}
+
+#navbar input {
+    padding: 4px 8px;
+}
+
+#navbar button {
+    background-color: #f08804;
+    color: #ffffff;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+/* Practice Set 4 Q4: Content area with appropriate height */
+#content {
+    height: 520px;
+    padding: 20px;
+}
+
+/* Practice Set 3 Q1: 100px x 100px green circle */
+#green-circle {
+    width: 100px;
+    height: 100px;
+    background-color: green;
+    border-radius: 50%;
+    color: #ffffff;
+    text-align: center;
+    line-height: 100px;
+    margin-bottom: 24px;
+}
+
+/* Practice Set 4 Q1-Q3: 3 divs (100px x 100px) with borders & 0.5 opacity */
+.content-box {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #000000;
+    display: inline-block;
+    margin-right: 16px;
+    text-align: center;
+    line-height: 100px;
+}
+
+.box1 { background-color: rgba(255, 0, 0, 0.5); }
+.box2 { background-color: rgba(0, 128, 0, 0.5); }
+.box3 { background-color: rgba(0, 0, 255, 0.5); }
+
+/* Practice Set 4 Q1: Footer */
+footer {
+    background-color: #0f1111;
+    color: #ffffff;
+    text-align: center;
+    padding: 16px;
+}
