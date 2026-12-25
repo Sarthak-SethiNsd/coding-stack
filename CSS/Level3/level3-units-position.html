@@ -1,0 +1,69 @@
+<!-- CSS Level 3 - Relative Units (%, em, rem, vh, vw), Position, z-index & Background Image -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Level 3 - Units, Position, z-index &amp; Background Image</title>
+    <link rel="stylesheet" href="level3-units-position.css">
+</head>
+<body>
+    <h1>CSS Level 3: Units, Position, z-index &amp; Background Image</h1>
+
+    <!-- ================= 1. RELATIVE UNITS: %, em, rem ================= -->
+    <h2>1. Relative Units (%, em, rem)</h2>
+    <div id="unit-parent">
+        Parent Box (<code>width: 400px; font-size: 20px;</code>)
+
+        <!-- % is relative to parent's width (50% of 400px = 200px) -->
+        <div class="unit-percent">width: 50% (200px)</div>
+
+        <!-- em on font-size: relative to PARENT's font-size (2em = 40px)
+             em on width/padding: relative to ELEMENT's OWN font-size (5em of 40px = 200px) -->
+        <div class="unit-em">font-size: 2em (40px) | width: 6em (240px)</div>
+
+        <!-- rem is ALWAYS relative to root <html> font-size (16px), ignoring parent's 20px -->
+        <div class="unit-rem">font-size: 1.5rem (24px) | width: 15rem (240px)</div>
+    </div>
+
+    <hr>
+
+    <!-- ================= 2. VIEWPORT UNITS: vh & vw ================= -->
+    <h2>2. Viewport Units (vh &amp; vw)</h2>
+    <div class="viewport-box">
+        Viewport Box: <code>width: 50vw; height: 15vh;</code> (50% viewport width × 15% viewport height)
+    </div>
+
+    <hr>
+
+    <!-- ================= 3. POSITION PROPERTY ================= -->
+    <h2>3. Position: static, relative, absolute, fixed</h2>
+    <div class="pos-container">
+        <div class="pos-box pos-static">static (default)</div>
+        <div class="pos-box pos-relative">relative (top: 15px, left: 25px)</div>
+        <div class="pos-box pos-absolute">absolute (top: 10px, right: 10px of container)</div>
+    </div>
+    <!-- Fixed element stays pinned to the viewport even when scrolling -->
+    <div class="pos-fixed">position: fixed</div>
+
+    <hr>
+
+    <!-- ================= 4. z-index (STACK LEVEL) ================= -->
+    <h2>4. z-index: auto (0), Positive (1, 2), Negative (-1)</h2>
+    <div class="z-container">
+        <div class="z-box z-neg">z-index: -1 (behind)</div>
+        <div class="z-box z-zero">z-index: auto (0)</div>
+        <div class="z-box z-pos1">z-index: 1 (middle)</div>
+        <div class="z-box z-pos2">z-index: 2 (topmost)</div>
+    </div>
+
+    <hr>
+
+    <!-- ================= 5. BACKGROUND IMAGE & BACKGROUND SIZE ================= -->
+    <h2>5. background-image &amp; background-size (cover, contain, auto)</h2>
+    <div class="bg-box bg-cover">cover</div>
+    <div class="bg-box bg-contain">contain</div>
+    <div class="bg-box bg-auto">auto</div>
+</body>
+</html>

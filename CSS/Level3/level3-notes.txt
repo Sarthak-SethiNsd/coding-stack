@@ -1,0 +1,51 @@
+Level 3 - Relative Units, Viewport Units, Position, z-index & Backgrounds (Complete Notes)
+=========================================================================================
+
+1. Relative Units: %, em, rem
+-----------------------------
+- % (Percentage):
+  * Relative to the parent element's corresponding property (e.g., width: 50%).
+
+- em:
+  * When used on font-size -> relative to the PARENT element's font-size
+    (e.g., 2em inside a 20px parent = 40px).
+  * When used on other properties (width, height, padding, margin) -> relative
+    to the element's OWN font-size, NOT the parent's!
+
+- rem (Root em):
+  * ALWAYS relative to the root <html> element's font-size (default 16px),
+    ignoring parent font-size.
+
+2. Viewport Units: vh & vw
+--------------------------
+- vh (Viewport Height): 1vh = 1% of the browser viewport height (100vh = full height).
+- vw (Viewport Width) : 1vw = 1% of the browser viewport width  (100vw = full width).
+
+3. Position Property
+--------------------
+position: static | relative | absolute | fixed
+- static   -> Default document flow. top/right/bottom/left and z-index have NO effect.
+- relative -> Offset relative to its normal position (top, right, bottom, left);
+              original space remains reserved in the flow.
+- absolute -> Removed from normal flow; positioned relative to the nearest
+              positioned ancestor (an ancestor with position != static), or
+              the document if none exists.
+- fixed    -> Removed from normal flow; positioned relative to the browser
+              viewport (stays pinned in place even when scrolling).
+
+4. z-index (Stack Level)
+------------------------
+- Controls which overlapping element appears in front (larger z-index wins).
+- Values:
+  * auto (0)      -> Default stack level (later HTML elements appear on top).
+  * 1, 2, ...     -> Positive stack levels (in front of 0 / auto).
+  * -1, -2, ...   -> Negative stack levels (behind 0 / auto).
+- Important: z-index ONLY works on positioned elements (position != static).
+
+5. Background Image & Background Size
+-------------------------------------
+- background-image: url("path-or-url");
+- background-size:
+  * cover   -> Scales image to completely cover the element (may crop edges).
+  * contain -> Scales image to fit completely inside the element (no cropping).
+  * auto    -> Renders image at its natural intrinsic dimensions.

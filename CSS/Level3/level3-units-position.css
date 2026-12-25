@@ -1,0 +1,185 @@
+/* ==========================================================================
+   CSS Level 3 - Relative Units, Viewport Units, Position, z-index & Backgrounds
+   ========================================================================== */
+
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Root <html> font-size = 16px (browser default, reference for rem) */
+html {
+    font-size: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   1. RELATIVE UNITS: %, em, rem
+   - %   : relative to parent element's corresponding property (e.g., width).
+   - em  :
+     * For font-size -> relative to PARENT element's font-size.
+     * For other properties (width, height, padding, margin) -> relative to
+       the element's OWN font-size (NOT the parent's).
+   - rem : ALWAYS relative to the root (<html>) font-size (16px).
+   -------------------------------------------------------------------------- */
+#unit-parent {
+    width: 400px;
+    font-size: 20px;
+    background-color: #e0f2fe;
+    border: 2px solid #0284c7;
+    padding: 12px;
+}
+
+.unit-percent {
+    width: 50%;                   /* 50% of #unit-parent's 400px width */
+    background-color: #bbf7d0;
+    border: 2px solid #15803d;
+    padding: 6px;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.unit-em {
+    font-size: 2em;               /* 2 * 20px (parent font-size) = 40px */
+    width: 6em;                   /* 6 * 40px (OWN font-size!) = 240px */
+    background-color: #fde68a;
+    border: 2px solid #b45309;
+    padding: 0.25em;              /* 0.25 * 40px (OWN font-size) = 10px */
+    margin: 8px 0;
+}
+
+.unit-rem {
+    font-size: 1.5rem;            /* 1.5 * 16px (root <html> font-size) = 24px */
+    width: 15rem;                 /* 15 * 16px (root <html> font-size) = 240px */
+    background-color: #ddd6fe;
+    border: 2px solid #6d28d9;
+    padding: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   2. VIEWPORT UNITS: vh & vw
+   - 1vh = 1% of the browser viewport height
+   - 1vw = 1% of the browser viewport width
+   -------------------------------------------------------------------------- */
+.viewport-box {
+    width: 50vw;                  /* 50% of viewport width */
+    height: 15vh;                 /* 15% of viewport height */
+    background-color: #fce7f3;
+    border: 2px solid #be185d;
+    padding: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   3. POSITION PROPERTY: static | relative | absolute | fixed
+   - static   : default flow; top/right/bottom/left and z-index have NO effect.
+   - relative : offset relative to its normal position; original space kept.
+   - absolute : removed from flow; positioned relative to nearest positioned
+                ancestor (here .pos-container with position: relative).
+   - fixed    : removed from flow; positioned relative to the viewport
+                (stays pinned even on scroll).
+   -------------------------------------------------------------------------- */
+.pos-container {
+    position: relative;           /* Reference ancestor for .pos-absolute */
+    height: 190px;
+    background-color: #f3f4f6;
+    border: 2px dashed #4b5563;
+    padding: 12px;
+}
+
+.pos-box {
+    display: inline-block;
+    width: 145px;
+    height: 100px;
+    padding: 8px;
+    color: #ffffff;
+    border: 2px solid #111827;
+    vertical-align: top;
+}
+
+.pos-static {
+    position: static;
+    background-color: #6b7280;
+    top: 40px;                    /* Ignored because position is static */
+}
+
+.pos-relative {
+    position: relative;
+    top: 15px;
+    left: 25px;
+    background-color: #2563eb;
+}
+
+.pos-absolute {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #dc2626;
+}
+
+.pos-fixed {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 8px 14px;
+    border: 2px solid #38bdf8;
+    border-radius: 6px;
+    z-index: 10;
+}
+
+/* --------------------------------------------------------------------------
+   4. z-index (STACK LEVEL)
+   - Controls vertical stacking of overlapping POSITIONED elements.
+   - Higher z-index covers lower z-index.
+   - Values: auto (0) | positive (1, 2, ...) | negative (-1, -2, ...)
+   - NOTE: z-index has NO effect on position: static elements.
+   -------------------------------------------------------------------------- */
+.z-container {
+    position: relative;
+    z-index: 0;                   /* Creates a stacking context so z-index: -1 stays visible inside */
+    height: 210px;
+    background-color: #f8fafc;
+    border: 2px solid #94a3b8;
+}
+
+.z-box {
+    position: absolute;
+    width: 150px;
+    height: 90px;
+    padding: 8px;
+    color: #ffffff;
+    font-weight: bold;
+    border: 2px solid #111827;
+}
+
+.z-neg  { top: 20px; left: 20px;  background-color: #64748b; z-index: -1; }
+.z-zero { top: 45px; left: 65px;  background-color: #0ea5e9; z-index: auto; }
+.z-pos1 { top: 70px; left: 110px; background-color: #10b981; z-index: 1; }
+.z-pos2 { top: 95px; left: 155px; background-color: #f59e0b; z-index: 2; }
+
+/* --------------------------------------------------------------------------
+   5. BACKGROUND-IMAGE & BACKGROUND-SIZE
+   - background-image: url("...") sets an image behind the element's content.
+   - background-size:
+     * cover   : scales image to cover the entire box (may crop edges).
+     * contain : scales image to fit completely inside box (no cropping).
+     * auto    : displays image at its natural intrinsic size.
+   -------------------------------------------------------------------------- */
+.bg-box {
+    display: inline-block;
+    width: 220px;
+    height: 140px;
+    border: 3px solid #111827;
+    margin-right: 14px;
+    color: #ffffff;
+    font-weight: bold;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    padding: 8px;
+    background-color: #0f172a;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("./landscape-sample.jpg");
+}
+
+.bg-cover   { background-size: cover; }
+.bg-contain { background-size: contain; }
+.bg-auto    { background-size: auto; }

@@ -1,0 +1,31 @@
+/* ==========================================================================
+   CSS Level 3 - Practice Set 5 Stylesheet
+   ========================================================================== */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.8;
+    padding: 20px;
+}
+
+p {
+    width: 75%;
+    margin-bottom: 24px;
+}
+
+/* Fixed box pinned at the right end of the viewport even when scrolling */
+#nature-box {
+    width: 160px;
+    height: 160px;
+    position: fixed;
+    right: 0px;
+    top: 80px;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    padding-top: 12px;
+    border: 2px solid #14532d;
+    background-image: url("./love-nature.jpg");
+    background-size: cover;
+}
