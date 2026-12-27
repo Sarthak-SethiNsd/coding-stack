@@ -1,0 +1,49 @@
+<!-- CSS Level 4 - Practice Set 6 & Practice Set 7 -->
+<!-- Practice Set 6:
+     Q1: Navbar with 4 <a> options inside <li> items, spaced equally in 1 line using Flexbox
+     Q2: Center one div (.inner) inside another div (.outer) using Flexbox
+     Q3: Priority comparison: align-self > align-items
+     Practice Set 7:
+     Responsive div changing color by viewport width:
+     <300px: green | 300-400px: pink | 400-600px: red | >600px: blue -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Level 4 - Practice Set 6 &amp; 7</title>
+    <link rel="stylesheet" href="level4-practice.css">
+</head>
+<body>
+    <!-- ================= PRACTICE SET 6: Q1 (FLEXBOX NAVBAR) ================= -->
+    <nav>
+        <ul class="navbar">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Help</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= PRACTICE SET 6: Q2 (CENTERED DIV) ================= -->
+    <h2>Practice Set 6 Q2: Center One Div Inside Another</h2>
+    <div class="outer">
+        <div class="inner">Centered</div>
+    </div>
+
+    <!-- ================= PRACTICE SET 6: Q3 (PRIORITY DEMO) ================= -->
+    <h2>Practice Set 6 Q3: align-self vs align-items Priority</h2>
+    <div class="priority-box">
+        <div class="p-item">align-items: flex-end</div>
+        <div class="p-item p-override">align-self: flex-start (wins!)</div>
+        <div class="p-item">align-items: flex-end</div>
+    </div>
+
+    <!-- ================= PRACTICE SET 7 (MEDIA QUERY COLORS) ================= -->
+    <h2>Practice Set 7: Media Query Breakpoints</h2>
+    <div id="responsive-box">
+        &lt;300px: green | 300-400px: pink | 400-600px: red | &gt;600px: blue
+    </div>
+</body>
+</html>

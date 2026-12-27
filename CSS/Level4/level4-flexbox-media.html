@@ -1,0 +1,179 @@
+<!-- CSS Level 4 - Flexbox (Container & Item Properties) & Media Queries -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Level 4 - Flexbox &amp; Media Queries</title>
+    <link rel="stylesheet" href="level4-flexbox-media.css">
+</head>
+<body>
+    <h1>CSS Level 4: Flexbox &amp; Media Queries</h1>
+
+    <!-- ================= 1. FLEX-DIRECTION & SHRINK-TO-FIT ================= -->
+    <h2>1. flex-direction (row, row-reverse, column, column-reverse)</h2>
+
+    <h3>a) flex-direction: row (default) &amp; row-reverse</h3>
+    <div class="flex-demo dir-row">
+        <div class="box c1">box1</div>
+        <div class="box c2">box2</div>
+        <div class="box c3">box3</div>
+        <div class="box c4">box4</div>
+        <div class="box c5">box5</div>
+    </div>
+
+    <div class="flex-demo dir-row-reverse">
+        <div class="box c1">box1</div>
+        <div class="box c2">box2</div>
+        <div class="box c3">box3</div>
+        <div class="box c4">box4</div>
+        <div class="box c5">box5</div>
+    </div>
+
+    <h3>b) flex-direction: column &amp; column-reverse</h3>
+    <div class="row-pair">
+        <div class="flex-demo dir-col">
+            <div class="box-sm c1">box1</div>
+            <div class="box-sm c2">box2</div>
+            <div class="box-sm c3">box3</div>
+            <div class="box-sm c4">box4</div>
+            <div class="box-sm c5">box5</div>
+        </div>
+        <div class="flex-demo dir-col-reverse">
+            <div class="box-sm c1">box1</div>
+            <div class="box-sm c2">box2</div>
+            <div class="box-sm c3">box3</div>
+            <div class="box-sm c4">box4</div>
+            <div class="box-sm c5">box5</div>
+        </div>
+    </div>
+
+    <h3>c) Auto-Shrink Inside Parent vs Content-Limit Overflow</h3>
+    <!-- 5 boxes (100px each = 500px) inside 320px-wide row -> shrink to fit -->
+    <div class="flex-demo shrink-row-fit">
+        <div class="box-100 c1">box1</div>
+        <div class="box-100 c2">box2</div>
+        <div class="box-100 c3">box3</div>
+        <div class="box-100 c4">box4</div>
+        <div class="box-100 c5">box5</div>
+    </div>
+
+    <!-- 5 boxes (100px tall = 500px) inside 220px-tall column -> shrink to fit;
+         inside 90px-tall column -> shrink only until content allows, then overflow -->
+    <div class="row-pair">
+        <div class="flex-demo shrink-col-fit">
+            <div class="box-100 c1">box1</div>
+            <div class="box-100 c2">box2</div>
+            <div class="box-100 c3">box3</div>
+            <div class="box-100 c4">box4</div>
+            <div class="box-100 c5">box5</div>
+        </div>
+        <div class="flex-demo shrink-col-overflow">
+            <div class="box-100 c1">box1</div>
+            <div class="box-100 c2">box2</div>
+            <div class="box-100 c3">box3</div>
+            <div class="box-100 c4">box4</div>
+            <div class="box-100 c5">box5</div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- ================= 2. JUSTIFY-CONTENT (MAIN AXIS) ================= -->
+    <h2>2. justify-content (Main-Axis Alignment)</h2>
+    <p class="label">flex-start (default):</p>
+    <div class="flex-demo jc-start"><div class="box-var w1 c1">1</div><div class="box-var w2 c2">2</div><div class="box-var w3 c3">3</div></div>
+
+    <p class="label">flex-end:</p>
+    <div class="flex-demo jc-end"><div class="box-var w1 c1">1</div><div class="box-var w2 c2">2</div><div class="box-var w3 c3">3</div></div>
+
+    <p class="label">center:</p>
+    <div class="flex-demo jc-center"><div class="box-var w1 c1">1</div><div class="box-var w2 c2">2</div><div class="box-var w3 c3">3</div></div>
+
+    <p class="label">space-between:</p>
+    <div class="flex-demo jc-between"><div class="box-var w1 c1">1</div><div class="box-var w2 c2">2</div><div class="box-var w3 c3">3</div></div>
+
+    <p class="label">space-around:</p>
+    <div class="flex-demo jc-around"><div class="box-var w1 c1">1</div><div class="box-var w2 c2">2</div><div class="box-var w3 c3">3</div></div>
+
+    <p class="label">space-evenly:</p>
+    <div class="flex-demo jc-evenly"><div class="box-var w1 c1">1</div><div class="box-var w2 c2">2</div><div class="box-var w3 c3">3</div></div>
+
+    <hr>
+
+    <!-- ================= 3. FLEX-WRAP ================= -->
+    <h2>3. flex-wrap (nowrap, wrap, wrap-reverse)</h2>
+    <p class="label">nowrap (default — shrinks onto 1 line):</p>
+    <div class="flex-demo wrap-box wrap-no">
+        <div class="wbox c1">1</div><div class="wbox c2">2</div><div class="wbox c3">3</div><div class="wbox c4">4</div><div class="wbox c5">5</div>
+    </div>
+
+    <p class="label">wrap (wraps onto next line below):</p>
+    <div class="flex-demo wrap-box wrap-yes">
+        <div class="wbox c1">1</div><div class="wbox c2">2</div><div class="wbox c3">3</div><div class="wbox c4">4</div><div class="wbox c5">5</div>
+    </div>
+
+    <p class="label">wrap-reverse (wraps upward):</p>
+    <div class="flex-demo wrap-box wrap-rev">
+        <div class="wbox c1">1</div><div class="wbox c2">2</div><div class="wbox c3">3</div><div class="wbox c4">4</div><div class="wbox c5">5</div>
+    </div>
+
+    <hr>
+
+    <!-- ================= 4. ALIGN-ITEMS (CROSS AXIS) ================= -->
+    <h2>4. align-items (Cross-Axis Alignment with Varied Heights)</h2>
+    <p class="label">flex-start | center | flex-end | stretch:</p>
+    <div class="flex-demo ai-box ai-start"><div class="hbox h1 c1">40px</div><div class="hbox h2 c2">80px</div><div class="hbox h3 c3">55px</div></div>
+    <div class="flex-demo ai-box ai-center"><div class="hbox h1 c1">40px</div><div class="hbox h2 c2">80px</div><div class="hbox h3 c3">55px</div></div>
+    <div class="flex-demo ai-box ai-end"><div class="hbox h1 c1">40px</div><div class="hbox h2 c2">80px</div><div class="hbox h3 c3">55px</div></div>
+    <div class="flex-demo ai-box ai-stretch"><div class="hbox-auto c1">auto</div><div class="hbox-auto c2">auto</div><div class="hbox-auto c3">auto</div></div>
+
+    <hr>
+
+    <!-- ================= 5. ALIGN-CONTENT (WRAPPED LINES) ================= -->
+    <h2>5. align-content (Cross-Axis Space Between Wrapped Rows)</h2>
+    <div class="row-pair">
+        <div class="flex-demo ac-box ac-start"><div class="wbox c1">1</div><div class="wbox c2">2</div><div class="wbox c3">3</div><div class="wbox c4">4</div></div>
+        <div class="flex-demo ac-box ac-center"><div class="wbox c1">1</div><div class="wbox c2">2</div><div class="wbox c3">3</div><div class="wbox c4">4</div></div>
+        <div class="flex-demo ac-box ac-between"><div class="wbox c1">1</div><div class="wbox c2">2</div><div class="wbox c3">3</div><div class="wbox c4">4</div></div>
+    </div>
+
+    <hr>
+
+    <!-- ================= 6. FLEX ITEM PROPERTIES & PRIORITY ================= -->
+    <h2>6. Flex Item Properties (align-self, flex-grow, flex-shrink)</h2>
+    <!-- align-self overrides container's align-items: center -->
+    <p class="label">align-self (higher priority than container's align-items: center):</p>
+    <div class="flex-demo ai-box ai-center">
+        <div class="hbox h1 c1 self-start">self: start</div>
+        <div class="hbox h1 c2">follows center</div>
+        <div class="hbox h1 c3 self-end">self: end</div>
+    </div>
+
+    <!-- flex-grow -->
+    <p class="label">flex-grow (0 vs 1 vs 2):</p>
+    <div class="flex-demo">
+        <div class="grow-item g0 c1">grow: 0</div>
+        <div class="grow-item g1 c2">grow: 1</div>
+        <div class="grow-item g2 c3">grow: 2</div>
+    </div>
+
+    <!-- flex-shrink -->
+    <p class="label">flex-shrink (0 vs 1 vs 2 inside tight 390px container):</p>
+    <div class="flex-demo shrink-tight">
+        <div class="shrink-item s0 c1">shrink: 0</div>
+        <div class="shrink-item s1 c2">shrink: 1</div>
+        <div class="shrink-item s2 c3">shrink: 2</div>
+    </div>
+
+    <hr>
+
+    <!-- ================= 7. MEDIA QUERIES (@media) ================= -->
+    <h2>7. Media Queries (@media)</h2>
+    <div class="media-demo-box">
+        Resize the browser window to see @media breakpoints in action!
+        (&lt;500px: teal | 500px-750px: purple | &gt;750px: orange)
+    </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+Level 4 - Flexbox & Media Queries (Complete Notes)
+===================================================
+
+1. Flexbox Overview (display: flex)
+-----------------------------------
+- A one-dimensional layout model for arranging items in rows or columns.
+- display: flex on a parent turns it into a Flex Container, and its direct
+  children become Flex Items.
+- Two axes:
+  * Main Axis  -> Direction items flow (horizontal for row, vertical for column).
+  * Cross Axis -> Perpendicular to the main axis.
+
+2. flex-direction (Container)
+-----------------------------
+Sets the direction of the main axis:
+- row (default)  -> Left to right
+- row-reverse    -> Right to left
+- column         -> Top to bottom
+- column-reverse -> Bottom to top
+
+Auto-Shrinking Behavior:
+- By default (flex-wrap: nowrap; flex-shrink: 1), flex items shrink along the
+  main axis to fit inside the parent container—UNTIL their content no longer
+  allows (min-content size), at which point they overflow.
+
+3. Flex Container Properties
+----------------------------
+- justify-content (alignment along the MAIN axis):
+  * flex-start | flex-end | center | space-between | space-around | space-evenly
+
+- flex-wrap:
+  * nowrap (default) -> Forces all items onto a single line (shrinking if needed).
+  * wrap             -> Wraps overflowing items onto new lines below.
+  * wrap-reverse     -> Wraps overflowing items onto new lines above.
+
+- align-items (alignment along the CROSS axis):
+  * flex-start | flex-end | center | stretch (default) | baseline
+
+- align-content (alignment of space between/around wrapped lines on CROSS axis):
+  * flex-start | flex-end | center | space-between | space-around | space-evenly
+  * Only takes effect when flex-wrap: wrap creates multiple lines.
+
+4. Flex Item Properties & Priority
+----------------------------------
+- align-self (flex-start | flex-end | center | stretch):
+  * Aligns an individual item along the cross axis.
+  * Priority: align-self (on item) OVERRIDES align-items (on container).
+
+- flex-grow (default 0):
+  * Controls how much an item grows relative to siblings when extra space exists.
+
+- flex-shrink (default 1):
+  * Controls how much an item shrinks relative to siblings when space is tight
+    (0 = do not shrink; 2 = shrinks twice as fast as 1).
+
+5. Media Queries (@media)
+-------------------------
+Used to apply CSS rules conditionally based on viewport width for responsive design:
+- Exact width : @media (width: 600px) { ... }
+- Minimum     : @media (min-width: 600px) { ... }   (600px and wider)
+- Maximum     : @media (max-width: 600px) { ... }   (600px and narrower)
+- Combined    : @media (min-width: 300px) and (max-width: 400px) { ... }

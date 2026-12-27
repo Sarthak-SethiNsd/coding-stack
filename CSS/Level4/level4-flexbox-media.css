@@ -1,0 +1,239 @@
+/* ==========================================================================
+   CSS Level 4 - Flexbox (Container & Item Properties) & Media Queries
+   ========================================================================== */
+
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    padding: 16px;
+}
+
+.label {
+    font-weight: bold;
+    margin: 10px 0 4px 0;
+}
+
+.row-pair {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+/* Shared Flex Container Base */
+.flex-demo {
+    display: flex;
+    border: 2px solid #111827;
+    background-color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+/* Color helpers */
+.c1 { background-color: #22d3ee; }
+.c2 { background-color: #fbcfe8; }
+.c3 { background-color: #bdb76b; }
+.c4 { background-color: #cd5c5c; color: #ffffff; }
+.c5 { background-color: #6a5acd; color: #ffffff; }
+
+/* --------------------------------------------------------------------------
+   1. FLEX-DIRECTION & AUTO-SHRINK
+   - Note: actual CSS property is flex-direction (row | row-reverse | column | column-reverse).
+   - By default (flex-wrap: nowrap, flex-shrink: 1), items shrink along the
+     main axis to fit inside the parent, UNTIL their content no longer allows.
+   -------------------------------------------------------------------------- */
+.box {
+    width: 75px;
+    height: 60px;
+    border: 2px solid #111827;
+    text-align: center;
+    line-height: 60px;
+}
+
+.box-sm {
+    width: 75px;
+    height: 36px;
+    border: 2px solid #111827;
+    text-align: center;
+    line-height: 36px;
+}
+
+.dir-row         { flex-direction: row; }
+.dir-row-reverse { flex-direction: row-reverse; }
+.dir-col         { flex-direction: column; width: 120px; height: 220px; }
+.dir-col-reverse { flex-direction: column-reverse; width: 120px; height: 220px; }
+
+.box-100 {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #111827;
+    text-align: center;
+}
+
+/* 500px total width inside 320px container -> boxes shrink to ~64px each */
+.shrink-row-fit {
+    width: 320px;
+    height: 105px;
+}
+
+/* 500px total height inside 220px container -> boxes shrink to ~44px tall */
+.shrink-col-fit {
+    flex-direction: column;
+    width: 120px;
+    height: 220px;
+}
+
+/* 500px total height inside 70px container -> shrinks only until text fits, then overflows */
+.shrink-col-overflow {
+    flex-direction: column;
+    width: 120px;
+    height: 70px;
+    margin-bottom: 48px;          /* Space so overflow stays clear of next heading */
+}
+
+/* --------------------------------------------------------------------------
+   2. JUSTIFY-CONTENT (MAIN-AXIS ALIGNMENT)
+   -------------------------------------------------------------------------- */
+.box-var {
+    height: 50px;
+    border: 2px solid #111827;
+    text-align: center;
+    line-height: 50px;
+}
+.w1 { width: 50px; }
+.w2 { width: 90px; }
+.w3 { width: 65px; }
+
+.jc-start   { justify-content: flex-start; }
+.jc-end     { justify-content: flex-end; }
+.jc-center  { justify-content: center; }
+.jc-between { justify-content: space-between; }
+.jc-around  { justify-content: space-around; }
+.jc-evenly  { justify-content: space-evenly; }
+
+/* --------------------------------------------------------------------------
+   3. FLEX-WRAP
+   -------------------------------------------------------------------------- */
+.wrap-box {
+    width: 360px;
+    height: 140px;
+}
+
+.wbox {
+    width: 100px;
+    height: 50px;
+    border: 2px solid #111827;
+    text-align: center;
+    line-height: 50px;
+}
+
+.wrap-no  { flex-wrap: nowrap; }
+.wrap-yes { flex-wrap: wrap; }
+.wrap-rev { flex-wrap: wrap-reverse; }
+
+/* --------------------------------------------------------------------------
+   4. ALIGN-ITEMS (CROSS-AXIS ALIGNMENT)
+   -------------------------------------------------------------------------- */
+.ai-box {
+    height: 130px;
+    width: 380px;
+}
+
+.hbox {
+    width: 80px;
+    border: 2px solid #111827;
+    text-align: center;
+}
+.h1 { height: 40px; }
+.h2 { height: 80px; }
+.h3 { height: 55px; }
+
+.hbox-auto {
+    width: 80px;                  /* No fixed height so align-items: stretch expands it */
+    border: 2px solid #111827;
+    text-align: center;
+}
+
+.ai-start   { align-items: flex-start; }
+.ai-center  { align-items: center; }
+.ai-end     { align-items: flex-end; }
+.ai-stretch { align-items: stretch; }
+
+/* --------------------------------------------------------------------------
+   5. ALIGN-CONTENT (WRAPPED ROWS CROSS-AXIS SPACING)
+   - Only applies when flex-wrap: wrap creates multiple rows AND extra cross-axis space exists.
+   -------------------------------------------------------------------------- */
+.ac-box {
+    width: 230px;
+    height: 200px;
+    flex-wrap: wrap;
+}
+
+.ac-start   { align-content: flex-start; }
+.ac-center  { align-content: center; }
+.ac-between { align-content: space-between; }
+
+/* --------------------------------------------------------------------------
+   6. FLEX ITEM PROPERTIES & PRIORITY
+   - align-self (on item) OVERRIDES align-items (on container).
+   - flex-grow   : proportion of leftover space an item absorbs (default 0).
+   - flex-shrink : proportion an item shrinks when space is tight (default 1).
+   -------------------------------------------------------------------------- */
+.self-start { align-self: flex-start; }
+.self-end   { align-self: flex-end; }
+
+.grow-item {
+    width: 90px;
+    height: 50px;
+    border: 2px solid #111827;
+    text-align: center;
+    line-height: 50px;
+}
+.g0 { flex-grow: 0; }
+.g1 { flex-grow: 1; }
+.g2 { flex-grow: 2; }
+
+.shrink-tight {
+    width: 390px;
+}
+.shrink-item {
+    width: 180px;                 /* 3 x 180px = 540px > 390px container */
+    height: 50px;
+    border: 2px solid #111827;
+    text-align: center;
+    line-height: 50px;
+}
+.s0 { flex-shrink: 0; }           /* Stays full 160px */
+.s1 { flex-shrink: 1; }
+.s2 { flex-shrink: 2; }           /* Shrinks twice as much as s1 */
+
+/* --------------------------------------------------------------------------
+   7. MEDIA QUERIES (@media)
+   - Enables responsive styling based on viewport width.
+   -------------------------------------------------------------------------- */
+.media-demo-box {
+    padding: 20px;
+    color: #ffffff;
+    font-weight: bold;
+    border: 2px solid #111827;
+    background-color: teal;       /* Default (< 500px) */
+}
+
+@media (min-width: 500px) and (max-width: 750px) {
+    .media-demo-box {
+        background-color: #7c3aed;
+    }
+}
+
+@media (min-width: 751px) {
+    .media-demo-box {
+        background-color: #ea580c;
+    }
+}
+
+@media (width: 600px) {
+    .media-demo-box {
+        border: 5px dashed #fde047;
+    }
+}

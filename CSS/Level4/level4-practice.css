@@ -1,0 +1,100 @@
+/* ==========================================================================
+   CSS Level 4 - Practice Set 6 & 7 Stylesheet
+   ========================================================================== */
+
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Practice Set 6 Q1: 4 <li><a> items spaced equally in a single line */
+.navbar {
+    background-color: #1e293b;
+    display: flex;
+    justify-content: space-evenly;
+    list-style-type: none;
+    padding: 14px 0;
+    margin: 0 0 20px 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Practice Set 6 Q2: Center .inner horizontally & vertically inside .outer */
+.outer {
+    width: 300px;
+    height: 300px;
+    background-color: #1e3a8a;
+    border: 3px solid #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inner {
+    width: 110px;
+    height: 110px;
+    background-color: #f59e0b;
+    border: 2px solid #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* Practice Set 6 Q3: align-self has HIGHER priority than align-items */
+.priority-box {
+    width: 420px;
+    height: 120px;
+    background-color: #f1f5f9;
+    border: 2px solid #334155;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;        /* Container default for all items */
+}
+
+.p-item {
+    padding: 8px;
+    background-color: #94a3b8;
+    border: 2px solid #0f172a;
+}
+
+.p-override {
+    align-self: flex-start;       /* Overrides container's align-items: flex-end */
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+/* Practice Set 7: Responsive div changing color by viewport width */
+#responsive-box {
+    width: 240px;
+    height: 120px;
+    padding: 16px;
+    border: 2px solid #111827;
+    font-weight: bold;
+    background-color: green;      /* Default for < 300px */
+    color: #ffffff;
+}
+
+@media (min-width: 300px) and (max-width: 400px) {
+    #responsive-box {
+        background-color: pink;
+        color: #111827;
+    }
+}
+
+@media (min-width: 401px) and (max-width: 600px) {
+    #responsive-box {
+        background-color: red;
+        color: #ffffff;
+    }
+}
+
+@media (min-width: 601px) {
+    #responsive-box {
+        background-color: blue;
+        color: #ffffff;
+    }
+}
