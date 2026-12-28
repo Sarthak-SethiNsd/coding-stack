@@ -1,0 +1,33 @@
+/* ==========================================================================
+   CSS Level 5 - Practice Set 8: Realistic Minimal Spinning Loader
+   ========================================================================== */
+
+body {
+    background-color: #ffffff;    /* Clean white background like a real loader */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Step 1: Small circular div with subtle track border + thin top blue arc */
+.loader {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 4px solid #e5e7eb;    /* Subtle light-gray track */
+    border-top: 4px solid #2563eb;/* Minimal blue spinning segment */
+    /* Step 3: Fast, infinite linear rotation */
+    animation: spinLoader 0.65s linear 0s infinite normal;
+}
+
+/* Step 2: Rotate from 0deg to 360deg */
+@keyframes spinLoader {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

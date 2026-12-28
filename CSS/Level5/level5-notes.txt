@@ -1,0 +1,72 @@
+Level 5 - Pseudo-classes, Transitions, Transforms & Animations (Complete Notes)
+================================================================================
+
+1. Pseudo-classes (:hover & :active)
+------------------------------------
+- :hover  -> Applies styles while the mouse cursor hovers over the element.
+- :active -> Applies styles while the element is being clicked / pressed.
+
+2. CSS Transitions (4 Properties & Shorthand)
+---------------------------------------------
+Transitions animate smoothly between two states (e.g., default -> :hover).
+- transition-property        : Property to animate (all, width, background-color,
+                               font-size, transform, etc.).
+- transition-duration        : Total time taken (e.g., 2s, 400ms).
+- transition-timing-function : Speed curve over the duration:
+  * ease        -> Slow start, fast middle, slow end (default).
+  * ease-in     -> Slow start, faster end.
+  * ease-out    -> Fast start, slower end.
+  * ease-in-out -> Slow start and slow end.
+  * linear      -> Constant speed from start to end.
+  * steps(n)    -> Jumps in n discrete steps instead of smoothly.
+- transition-delay           : Wait time before transition starts (e.g., 0s, 0.3s, 200ms).
+- Shorthand:
+  transition: <property> <duration> <timing-function> <delay>;
+  Example: transition: all 0.8s ease-in-out 0.1s;
+
+3. CSS Transform (2D & 3D Transformations)
+------------------------------------------
+Applies geometric transformations without breaking document flow.
+Important: Transforming a parent element transforms ALL child elements inside it!
+
+- Rotate:
+  * transform: rotate(45deg);
+  * transform: rotateX(45deg); / rotateY(45deg); / rotateZ(45deg);
+- Scale:
+  * transform: scale(2);      -> 2x both X and Y
+  * transform: scale(0.5);    -> 0.5x both X and Y
+  * transform: scale(1, 2);   -> 1x horizontal, 2x vertical
+  * transform: scaleX(0.5); / scaleY(0.5);
+- Translate:
+  * transform: translate(20px);        -> Move 20px right (X axis)
+  * transform: translate(20px, 50px);  -> Move X=20px, Y=50px
+  * transform: translateX(20px); / translateY(20px);
+- Skew:
+  * transform: skew(20deg);
+- Combine with :hover / :active + transition for smooth interactive effects.
+
+4. CSS Animations (@keyframes)
+------------------------------
+Step 1 - Define keyframes (note: plural @keyframes):
+  @keyframes myName {
+      from { font-size: 20px; }
+      to   { font-size: 40px; }
+  }
+  Or with percentage stops:
+  @keyframes myName {
+      0%   { ... }
+      50%  { ... }
+      100% { ... }
+  }
+
+Step 2 - Apply animation properties:
+- animation-name            : Name of the @keyframes rule.
+- animation-duration        : Duration of one cycle (e.g., 2s, 650ms).
+- animation-timing-function : ease | ease-in | ease-out | linear | steps(n).
+- animation-delay           : Delay before starting (e.g., 0s, 3s).
+- animation-iteration-count : Number of cycles (e.g., 5, infinite).
+- animation-direction       : normal | reverse | alternate | alternate-reverse.
+
+Animation Shorthand:
+  animation: <name> <duration> <timing-function> <delay> <iteration-count> <direction>;
+  Example: animation: myName 2s linear 3s infinite normal;

@@ -1,0 +1,258 @@
+/* ==========================================================================
+   CSS Level 5 - Pseudo-classes, Transitions, Transforms & Animations
+   ========================================================================== */
+
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    padding: 20px;
+}
+
+.demo-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    margin: 14px 0 24px 0;
+}
+
+/* --------------------------------------------------------------------------
+   1. PSEUDO-CLASSES (:hover & :active)
+   - :hover  -> triggers when the user's cursor hovers over the element
+   - :active -> triggers while the element is being clicked / pressed
+   -------------------------------------------------------------------------- */
+.pseudo-box {
+    width: 140px;
+    height: 100px;
+    background-color: aquamarine;
+    border: 2px solid #000000;
+    text-align: center;
+    padding-top: 38px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pseudo-box:hover {
+    background-color: red;
+    color: #ffffff;
+}
+
+.pseudo-box:active {
+    background-color: pink;
+    color: #000000;
+}
+
+/* --------------------------------------------------------------------------
+   2. TRANSITIONS (4 Core Properties + Shorthand)
+   - transition-property        : CSS property to animate (e.g., all, width,
+                                  background-color, font-size, transform).
+   - transition-duration        : total time for the transition (e.g., 2s, 400ms).
+   - transition-timing-function : speed curve:
+       * ease        -> slow start, fast middle, slow end (default)
+       * ease-in     -> slow start, faster end
+       * ease-out    -> fast start, slower end
+       * ease-in-out -> slow start and slow end
+       * linear      -> constant speed from start to end
+       * steps(n)    -> jumps in n discrete steps instead of smoothly
+   - transition-delay           : wait time before transition begins (2s / 200ms).
+   - Shorthand                  : transition: <property> <duration> <timing> <delay>;
+   -------------------------------------------------------------------------- */
+.trans-box {
+    width: 150px;
+    height: 100px;
+    background-color: aquamarine;
+    border: 2px solid #000000;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.trans-box:hover {
+    background-color: red;
+    color: #ffffff;
+    font-size: 16px;
+    width: 190px;
+}
+
+.trans-box:active {
+    background-color: pink;
+    color: #000000;
+}
+
+/* Combo A: all + 2s + linear + 0s */
+.t-linear {
+    transition-property: all;
+    transition-duration: 2s;
+    transition-timing-function: linear;
+    transition-delay: 0s;
+}
+
+/* Combo B: all + 1.5s + ease-in + 0.3s */
+.t-ease-in {
+    transition-property: all;
+    transition-duration: 1.5s;
+    transition-timing-function: ease-in;
+    transition-delay: 0.3s;
+}
+
+/* Combo C: specific properties (width, background-color) + 1.2s + ease-out + 200ms */
+.t-ease-out {
+    transition-property: width, background-color;
+    transition-duration: 1.2s;
+    transition-timing-function: ease-out;
+    transition-delay: 200ms;
+}
+
+/* Combo D: all + 2s + steps(5) + 0s */
+.t-steps {
+    transition-property: all;
+    transition-duration: 2s;
+    transition-timing-function: steps(5);
+    transition-delay: 0s;
+}
+
+/* Combo E: Shorthand (property | duration | timing-function | delay) */
+.t-shorthand {
+    transition: all 0.8s ease-in-out 0.1s;
+}
+
+/* --------------------------------------------------------------------------
+   3. CSS TRANSFORM (rotate, scale, translate, skew)
+   - Applies 2D and 3D geometric transformations without breaking document flow.
+   - IMPORTANT: Transforming a parent element transforms ALL child elements
+     nested inside it together!
+   -------------------------------------------------------------------------- */
+.tf-box {
+    width: 130px;
+    height: 90px;
+    background-color: #dbeafe;
+    border: 2px solid #1d4ed8;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.5s ease, background-color 0.5s ease;
+}
+
+/* Static rotate + Parent-child rotate */
+.tf-rotate-static {
+    transform: rotate(45deg);
+    margin: 18px;
+}
+
+.tf-parent-rotate {
+    width: 135px;
+    height: 95px;
+    background-color: #fef3c7;
+    border: 2px solid #b45309;
+    padding: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    transform: rotate(20deg);     /* Rotates parent AND .tf-child inside it */
+    margin: 12px;
+}
+
+.tf-child {
+    margin-top: 8px;
+    padding: 6px;
+    background-color: #fde68a;
+    border: 1px solid #92400e;
+}
+
+/* Dynamic rotate on :hover and :active */
+.tf-rotate-hover:hover  { transform: rotate(180deg); background-color: #bfdbfe; }
+.tf-rotate-hover:active { transform: rotate(360deg); background-color: #93c5fd; }
+.tf-rotate-x:hover      { transform: rotateX(45deg); }
+.tf-rotate-y:hover      { transform: rotateY(45deg); }
+
+/* Scale: scale(n), scale(x, y), scaleX(n), scaleY(n) */
+.tf-scale-half          { transform: scale(0.75); }
+.tf-scale-xy            { transform: scale(1.2, 0.8); }
+.tf-scale-hover:hover   { transform: scale(1.25); background-color: #bbf7d0; }
+.tf-scale-hover:active  { transform: scale(0.9); }
+
+/* Translate: translate(x), translate(x, y), translateX(x), translateY(y) */
+.tf-translate-x:hover   { transform: translateX(30px); }
+.tf-translate-xy:hover  { transform: translate(20px, -15px); }
+.tf-translate-xy:active { transform: translate(0, 0); }
+
+/* Skew */
+.tf-skew:hover          { transform: skew(20deg); }
+
+/* --------------------------------------------------------------------------
+   4. CSS ANIMATIONS (@keyframes + 6 Properties + Shorthand)
+   - @keyframes <name> { from { ... } to { ... } }
+     OR percentage stops: 0% { ... } 50% { ... } 100% { ... }
+     (Note: rule is plural @keyframes, not @keyframe).
+   - Properties:
+     * animation-name            : name of the @keyframes rule
+     * animation-duration        : time for 1 cycle (e.g., 3s)
+     * animation-timing-function : ease | ease-in | ease-out | linear | steps(n)
+     * animation-delay           : wait time before starting (e.g., 0s, 1s)
+     * animation-iteration-count : number of cycles (e.g., 5, infinite)
+     * animation-direction       : normal | reverse | alternate | alternate-reverse
+   - Shorthand:
+     animation: <name> <duration> <timing-function> <delay> <iteration-count> <direction>;
+   -------------------------------------------------------------------------- */
+@keyframes colorAnimate {
+    from { background-color: aquamarine; }
+    to   { background-color: #ef4444; color: #ffffff; }
+}
+
+@keyframes pulseSteps {
+    0%   { background-color: #dbeafe; transform: scale(1); }
+    50%  { background-color: #93c5fd; transform: scale(1.08); }
+    100% { background-color: #2563eb; color: #ffffff; transform: scale(1); }
+}
+
+@keyframes slideLoop {
+    0%   { transform: translateY(0px); background-color: #fde68a; }
+    100% { transform: translateY(-16px); background-color: #f97316; color: #ffffff; }
+}
+
+.anim-box {
+    width: 150px;
+    height: 85px;
+    border: 2px solid #111827;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.anim-color {
+    animation-name: colorAnimate;
+    animation-duration: 3s;
+    animation-timing-function: ease-in;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+.anim-percent {
+    animation-name: pulseSteps;
+    animation-duration: 2.5s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.anim-normal {
+    animation: slideLoop 1.5s linear 0s infinite normal;
+}
+
+.anim-reverse {
+    animation: slideLoop 1.5s linear 0s infinite reverse;
+}
+
+.anim-alternate {
+    animation: slideLoop 1.5s linear 0s infinite alternate;
+}
+
+.anim-shorthand {
+    animation: colorAnimate 2s linear 0s infinite alternate;
+}

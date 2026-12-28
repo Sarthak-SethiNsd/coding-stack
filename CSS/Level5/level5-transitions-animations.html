@@ -1,0 +1,108 @@
+<!-- CSS Level 5 - Pseudo-classes (:hover, :active), Transitions, Transforms & Animations -->
+<!-- Topics covered in order:
+     1. Pseudo-classes (:hover, :active)
+     2. Transitions:
+        - transition-property        : which CSS property animates (all, width, background-color, font-size, etc.)
+        - transition-duration        : how long the transition takes (e.g., 2s, 400ms)
+        - transition-timing-function : speed curve (ease, ease-in, ease-out, ease-in-out, linear, steps(n))
+        - transition-delay           : wait time before transition starts (e.g., 0s, 0.5s, 300ms)
+        - Shorthand                  : transition: <property> <duration> <timing-function> <delay>;
+     3. Transform (static + :hover / :active):
+        - rotate(deg), rotateX, rotateY, rotateZ (rotating a parent rotates all children inside it)
+        - scale(n), scale(x, y), scaleX, scaleY
+        - translate(x), translate(x, y), translateX, translateY
+        - skew(deg)
+     4. Animations (@keyframes):
+        - from/to and percentage keyframes (0%, 50%, 100%)
+        - animation-name, animation-duration, animation-timing-function, animation-delay,
+          animation-iteration-count, animation-direction (normal, reverse, alternate, alternate-reverse)
+        - Shorthand: animation: <name> <duration> <timing-function> <delay> <iteration-count> <direction>; -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Level 5 - Transitions, Transforms &amp; Animations</title>
+    <link rel="stylesheet" href="level5-transitions-animations.css">
+</head>
+<body>
+    <h1>CSS Level 5: Transitions, Transforms &amp; Animations</h1>
+
+    <!-- ================= 1. PSEUDO-CLASSES (:hover & :active) ================= -->
+    <h2>1. Pseudo-classes (:hover &amp; :active)</h2>
+    <div class="pseudo-box">Hover or Click Me</div>
+
+    <hr>
+
+    <!-- ================= 2. TRANSITIONS (ALL 4 PROPERTIES & COMBINATIONS) ================= -->
+    <h2>2. Transitions (Property, Duration, Timing Function, Delay)</h2>
+    <div class="demo-row">
+        <!-- Combo A: all + 2s + linear + 0s -->
+        <div class="trans-box t-linear">
+            all | 2s | linear | 0s<br>(hover &amp; click)
+        </div>
+        <!-- Combo B: all + 1.5s + ease-in + 0.3s delay -->
+        <div class="trans-box t-ease-in">
+            all | 1.5s | ease-in | 0.3s
+        </div>
+        <!-- Combo C: width & background-color + 1.2s + ease-out + 200ms -->
+        <div class="trans-box t-ease-out">
+            width/bg | 1.2s | ease-out | 200ms
+        </div>
+        <!-- Combo D: all + 2s + steps(5) + 0s -->
+        <div class="trans-box t-steps">
+            all | 2s | steps(5) | 0s
+        </div>
+        <!-- Combo E: Shorthand -> transition: all 0.8s ease-in-out 0.1s; -->
+        <div class="trans-box t-shorthand">
+            shorthand: all 0.8s ease-in-out 0.1s
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- ================= 3. CSS TRANSFORM (ROTATE, SCALE, TRANSLATE, SKEW) ================= -->
+    <h2>3. CSS Transform (Static + :hover / :active)</h2>
+
+    <h3>a) Rotate &amp; Parent-Child Rotation</h3>
+    <div class="demo-row">
+        <div class="tf-box tf-rotate-static">rotate(45deg)</div>
+        <!-- Rotating a parent rotates ALL child elements inside it together -->
+        <div class="tf-parent-rotate">
+            Parent (20deg)
+            <div class="tf-child">Child inside</div>
+        </div>
+        <div class="tf-box tf-rotate-hover">Hover: rotate(180deg)<br>Active: rotate(360deg)</div>
+        <div class="tf-box tf-rotate-x">Hover: rotateX(45deg)</div>
+        <div class="tf-box tf-rotate-y">Hover: rotateY(45deg)</div>
+    </div>
+
+    <h3>b) Scale (Static &amp; :hover / :active)</h3>
+    <div class="demo-row">
+        <div class="tf-box tf-scale-half">scale(0.75)</div>
+        <div class="tf-box tf-scale-xy">scale(1.2, 0.8)</div>
+        <div class="tf-box tf-scale-hover">Hover: scale(1.25)<br>Active: scale(0.9)</div>
+    </div>
+
+    <h3>c) Translate &amp; Skew (:hover / :active)</h3>
+    <div class="demo-row">
+        <div class="tf-box tf-translate-x">Hover: translateX(30px)</div>
+        <div class="tf-box tf-translate-xy">Hover: translate(20px, -15px)<br>Active: translate(0, 0)</div>
+        <div class="tf-box tf-skew">Hover: skew(20deg)</div>
+    </div>
+
+    <hr>
+
+    <!-- ================= 4. CSS ANIMATIONS (@keyframes) ================= -->
+    <h2>4. CSS Animations (@keyframes, Properties &amp; Shorthand)</h2>
+    <div class="demo-row">
+        <div class="anim-box anim-color">from/to: colorAnimate</div>
+        <div class="anim-box anim-percent">0% / 50% / 100%</div>
+        <div class="anim-box anim-normal">direction: normal</div>
+        <div class="anim-box anim-reverse">direction: reverse</div>
+        <div class="anim-box anim-alternate">direction: alternate</div>
+        <div class="anim-box anim-shorthand">shorthand: infinite alternate</div>
+    </div>
+</body>
+</html>
