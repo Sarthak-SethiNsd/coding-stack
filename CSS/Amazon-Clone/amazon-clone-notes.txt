@@ -1,0 +1,39 @@
+CSS Project - Amazon.com Homepage Clone (Notes)
+=================================================
+
+1. What Was Built
+-----------------
+A responsive, multi-section Amazon.com homepage clone built purely with HTML5
+and CSS3 (no JavaScript), combining all concepts from CSS Levels 1–5:
+- Top Navbar (#0f1111) with logo, delivery location, flexible search bar,
+  language selector (EN), account sign-in, returns, and cart.
+- Sub-header Panel (#222f3d) with "All" menu, navigation links, and deals link.
+- Hero Banner with full-width background image and centered notice bar.
+- 8-Card Shop Category Grid (#e2e7e6) using Flexbox wrapping.
+- Today's Deals 5-Card Strip with discount badges + Personalized Sign-in Banner.
+- Multi-panel Footer (#37475a Back to Top, 4-column #222f3d links, logo strip,
+  and #0f1111 copyright bar).
+
+2. How Key CSS Techniques Were Applied
+--------------------------------------
+- Flexbox Layout:
+  * .navbar uses display: flex; align-items: center; justify-content: space-between;
+  * .nav-search uses flex: 1; max-width: 620px; so it grows/shrinks smoothly
+    while flex-shrink: 0 + white-space: nowrap keep text items from clashing.
+  * .shop-section uses display: flex; flex-wrap: wrap; justify-content: space-evenly;
+    so cards form a 4×2 desktop grid and wrap cleanly on smaller screens.
+
+- Box Model & Hover Borders:
+  * .border reserves 1.5px transparent border so hovering (:hover -> white border)
+    highlights items without shifting neighboring elements.
+
+- Background Images & Assets:
+  * Hero and category cards use background-image + background-size: cover +
+    background-position: center with local assets in ./images/.
+  * amazon_logo.svg uses a transparent background so it blends into both the
+    #0f1111 navbar and the #222f3d footer.
+
+- Smooth Scrolling & Media Queries:
+  * html { scroll-behavior: smooth; } glides smoothly on #top, #shop, and #footer links.
+  * @media breakpoints (max-width: 1050px, 820px, 600px) adapt the 4-column grid
+    to 2 columns and 1 column and keep the navbar unclipped on split-screen widths.

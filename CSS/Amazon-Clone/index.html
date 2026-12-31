@@ -1,0 +1,261 @@
+<!-- CSS Project - Amazon.com Homepage Clone (HTML + CSS) -->
+<!-- Note: The Google Drive link from the lecture description contained only CSS Notes.pdf,
+     so all product/hero/logo images were generated and stored locally in ./images/. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone - CSS Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ================= HEADER: NAVBAR & SUB-PANEL ================= -->
+    <header id="top">
+        <div class="navbar">
+            <div class="nav-logo border">
+                <div class="logo"></div>
+            </div>
+
+            <div class="nav-address border">
+                <p class="add-first">Deliver to</p>
+                <div class="add-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p class="add-second">India</p>
+                </div>
+            </div>
+
+            <div class="nav-search">
+                <select class="search-select" aria-label="Search category">
+                    <option>All</option>
+                    <option>Electronics</option>
+                    <option>Fashion</option>
+                    <option>Home &amp; Kitchen</option>
+                </select>
+                <input type="text" placeholder="Search Amazon" class="search-input">
+                <a href="#shop" class="search-icon" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </a>
+            </div>
+
+            <div class="nav-lang border">
+                <span class="lang-flag">🇺🇸</span>
+                <span class="lang-code">EN</span>
+                <i class="fa-solid fa-caret-down"></i>
+            </div>
+
+            <div class="nav-signin border">
+                <p><span>Hello, sign in</span></p>
+                <p class="nav-second">Account &amp; Lists <i class="fa-solid fa-caret-down"></i></p>
+            </div>
+
+            <div class="nav-return border">
+                <p><span>Returns</span></p>
+                <p class="nav-second">&amp; Orders</p>
+            </div>
+
+            <div class="nav-cart border">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-text">Cart</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-all border">
+                <i class="fa-solid fa-bars"></i>
+                All
+            </div>
+            <div class="panel-ops">
+                <a href="#shop" class="border">Today's Deals</a>
+                <a href="#footer" class="border">Customer Service</a>
+                <a href="#shop" class="border">Registry</a>
+                <a href="#shop" class="border">Gift Cards</a>
+                <a href="#footer" class="border">Sell</a>
+            </div>
+            <a href="#shop" class="panel-deals border">
+                Shop deals in Electronics
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-section">
+        <div class="hero-msg">
+            <p>
+                You are on amazon.com. You can also shop on Amazon India for millions of products with fast local delivery.
+                <a href="#">Click here to go to amazon.in</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= SHOP CATEGORY GRID (8 BOXES) ================= -->
+    <main id="shop" class="shop-section">
+        <div class="box">
+            <div class="box-content">
+                <h2>Clothes</h2>
+                <div class="box-img" style="background-image: url('./images/box1_image.jpg');"></div>
+                <a href="#shop">See more</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-content">
+                <h2>Health &amp; Personal Care</h2>
+                <div class="box-img" style="background-image: url('./images/box2_image.jpg');"></div>
+                <a href="#shop">See more</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-content">
+                <h2>Furniture</h2>
+                <div class="box-img" style="background-image: url('./images/box3_image.jpg');"></div>
+                <a href="#shop">See more</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-content">
+                <h2>Electronics</h2>
+                <div class="box-img" style="background-image: url('./images/box4_image.jpg');"></div>
+                <a href="#shop">See more</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-content">
+                <h2>Beauty Picks</h2>
+                <div class="box-img" style="background-image: url('./images/box5_image.jpg');"></div>
+                <a href="#shop">See more</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-content">
+                <h2>Pet Care</h2>
+                <div class="box-img" style="background-image: url('./images/box6_image.jpg');"></div>
+                <a href="#shop">See more</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-content">
+                <h2>New Arrival in Toys</h2>
+                <div class="box-img" style="background-image: url('./images/box7_image.jpg');"></div>
+                <a href="#shop">See more</a>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-content">
+                <h2>Discover Fashion Trends</h2>
+                <div class="box-img" style="background-image: url('./images/box8_image.jpg');"></div>
+                <a href="#shop">See more</a>
+            </div>
+        </div>
+
+        <!-- Today's Deals Horizontal Strip -->
+        <section class="deals-strip">
+            <div class="deals-header">
+                <h2>Today's Deals</h2>
+                <a href="#shop">See all deals</a>
+            </div>
+            <div class="deals-row">
+                <div class="deal-card">
+                    <div class="deal-img" style="background-image: url('./images/box4_image.jpg');"></div>
+                    <div class="deal-badge">Up to 35% off</div>
+                    <p class="deal-title">Smartphones &amp; Wireless Audio</p>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-img" style="background-image: url('./images/box1_image.jpg');"></div>
+                    <div class="deal-badge">Up to 45% off</div>
+                    <p class="deal-title">Casual Jackets &amp; Cotton Tees</p>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-img" style="background-image: url('./images/box3_image.jpg');"></div>
+                    <div class="deal-badge">Up to 30% off</div>
+                    <p class="deal-title">Modern Accent Chairs &amp; Lamps</p>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-img" style="background-image: url('./images/box5_image.jpg');"></div>
+                    <div class="deal-badge">Up to 25% off</div>
+                    <p class="deal-title">Skincare Serums &amp; Beauty Sets</p>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-img" style="background-image: url('./images/box7_image.jpg');"></div>
+                    <div class="deal-badge">Up to 40% off</div>
+                    <p class="deal-title">Wooden Toys &amp; Art Supplies</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Personalized Sign-in Strip -->
+    <section class="signin-banner">
+        <div class="signin-inner">
+            <p class="signin-title">See personalized recommendations</p>
+            <a href="#top" class="signin-btn">Sign in</a>
+            <p class="signin-sub">New customer? <a href="#top">Start here.</a></p>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer id="footer">
+        <a href="#top" class="foot-panel1">Back to Top</a>
+
+        <div class="foot-panel2">
+            <ul>
+                <p>Get to Know Us</p>
+                <a>Careers</a>
+                <a>Blog</a>
+                <a>About Amazon</a>
+                <a>Investor Relations</a>
+                <a>Amazon Devices</a>
+                <a>Amazon Science</a>
+            </ul>
+            <ul>
+                <p>Make Money with Us</p>
+                <a>Sell products on Amazon</a>
+                <a>Sell on Amazon Business</a>
+                <a>Sell apps on Amazon</a>
+                <a>Become an Affiliate</a>
+                <a>Advertise Your Products</a>
+                <a>Self-Publish with Us</a>
+            </ul>
+            <ul>
+                <p>Amazon Payment Products</p>
+                <a>Amazon Business Card</a>
+                <a>Shop with Points</a>
+                <a>Reload Your Balance</a>
+                <a>Amazon Currency Converter</a>
+            </ul>
+            <ul>
+                <p>Let Us Help You</p>
+                <a>Amazon and COVID-19</a>
+                <a>Your Account</a>
+                <a>Your Orders</a>
+                <a>Shipping Rates &amp; Policies</a>
+                <a>Returns &amp; Replacements</a>
+                <a>Help</a>
+            </ul>
+        </div>
+
+        <div class="foot-panel3">
+            <div class="logo"></div>
+        </div>
+
+        <div class="foot-panel4">
+            <div class="pages">
+                <a>Conditions of Use</a>
+                <a>Privacy Notice</a>
+                <a>Your Ads Privacy Choices</a>
+            </div>
+            <div class="copyright">
+                &copy; 1996-2026, Amazon.com, Inc. or its affiliates
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
