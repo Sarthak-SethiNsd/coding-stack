@@ -1,0 +1,263 @@
+/* ==========================================================================
+   CSS Exercise 1 - Personal Landing Page Stylesheet
+   Demonstrates: Colors, Box Model, Flexbox (about, interests, 2x2 certificates),
+                 Hover Transitions & Transforms, and Responsive Media Queries.
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    line-height: 1.6;
+}
+
+/* Header & Navigation */
+header {
+    background-color: #0f172a;
+    color: #ffffff;
+    text-align: center;
+    padding: 28px 16px;
+    border-bottom: 4px solid #38bdf8;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+nav a:hover {
+    background-color: #38bdf8;
+    color: #0f172a;
+    border-color: #38bdf8;
+}
+
+/* Main Content Container */
+main {
+    max-width: 980px;
+    margin: 28px auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 22px 24px;
+}
+
+.card h2 {
+    font-size: 1.35rem;
+    color: #0f172a;
+    margin-bottom: 14px;
+    border-left: 4px solid #0284c7;
+    padding-left: 10px;
+}
+
+/* About Section (Flexbox row) */
+.about-flex {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #0284c7;
+    transition: transform 0.3s ease;
+}
+
+.profile-photo:hover {
+    transform: scale(1.04);
+}
+
+.about-flex p {
+    flex: 1;
+    min-width: 240px;
+    color: #334155;
+}
+
+/* Interests Pills (Flexbox) */
+.interest-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.interest-list li {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid #bae6fd;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.interest-list li:hover {
+    background-color: #0284c7;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Certificates Grid (Flexbox 2x2) */
+.cert-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.cert-card {
+    width: calc(50% - 10px);     /* Fits exact 2-column grid with 20px gap */
+    min-width: 280px;
+    background-color: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-6px);
+    border-color: #0284c7;
+}
+
+.cert-img-wrap {
+    height: 220px;
+    background-color: #ffffff;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.cert-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;          /* Shows full certificate without cropping */
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.cert-card:hover .cert-img-wrap img {
+    transform: scale(1.03);
+}
+
+.cert-info {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.cert-info h3 {
+    font-size: 1.05rem;
+    color: #0f172a;
+}
+
+.cert-issuer {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0284c7;
+}
+
+.cert-info p {
+    font-size: 0.88rem;
+    color: #475569;
+}
+
+.cert-link {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0369a1;
+    text-decoration: none;
+}
+
+.cert-link:hover {
+    text-decoration: underline;
+    color: #0f172a;
+}
+
+/* Goal CTA Button */
+.cta-btn {
+    display: inline-block;
+    margin-top: 12px;
+    background-color: #0284c7;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 9px 18px;
+    border-radius: 8px;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.cta-btn:hover {
+    background-color: #0369a1;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 16px;
+    font-size: 0.85rem;
+    margin-top: 28px;
+}
+
+/* Responsive Breakpoint */
+@media (max-width: 720px) {
+    .cert-card {
+        width: 100%;
+    }
+}

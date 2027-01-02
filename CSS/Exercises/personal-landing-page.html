@@ -1,0 +1,107 @@
+<!-- CSS Exercise 1: Personal Landing Page (upgraded from HTML Exercise 1) -->
+<!-- Keeps the original HTML structure (Header, About, Interests, Goal, Footer)
+     and adds a Flexbox Certificates section with real Coursera certificates. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarthak Sethi - Personal Landing Page</title>
+    <link rel="stylesheet" href="personal-landing-page.css">
+</head>
+<body>
+    <header>
+        <h1>Sarthak Sethi</h1>
+        <p>Student | Aspiring Web Developer</p>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#interests">Interests</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#goal">Goal</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="card">
+            <h2>About Me</h2>
+            <div class="about-flex">
+                <img src="./sarthak-photo.jpeg" alt="Sarthak Sethi" class="profile-photo">
+                <p>Hello! I am Sarthak, a student building my web development fundamentals. I enjoy solving problems and creating useful things with technology.</p>
+            </div>
+        </section>
+
+        <section id="interests" class="card">
+            <h2>My Interests</h2>
+            <ul class="interest-list">
+                <li>Web development</li>
+                <li>Technology</li>
+                <li>Problem solving</li>
+            </ul>
+        </section>
+
+        <section id="certificates" class="card">
+            <h2>My Certificates</h2>
+            <div class="cert-grid">
+                <article class="cert-card">
+                    <div class="cert-img-wrap">
+                        <img src="./generative-ai-with-large-language-models.jpeg" alt="Generative AI with Large Language Models Certificate">
+                    </div>
+                    <div class="cert-info">
+                        <h3>Generative AI with Large Language Models</h3>
+                        <p class="cert-issuer">DeepLearning.AI + AWS &bull; Coursera (Jul 13, 2026)</p>
+                        <p>Transformer architectures, foundation models, prompt engineering, fine-tuning, and AWS inference.</p>
+                        <a href="https://coursera.org/verify/30O5P1C1Z5BQ" target="_blank" class="cert-link">Verify Certificate</a>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-img-wrap">
+                        <img src="./math-for-ml.jpeg" alt="Mathematics for Machine Learning and Data Science Certificate">
+                    </div>
+                    <div class="cert-info">
+                        <h3>Mathematics for Machine Learning &amp; Data Science</h3>
+                        <p class="cert-issuer">DeepLearning.AI &bull; Coursera Specialization (May 14, 2026)</p>
+                        <p>Linear Algebra, Calculus, Probability, and Statistics foundations for modern AI &amp; ML systems.</p>
+                        <a href="https://coursera.org/verify/specialization/CG5T9FWOBOGH" target="_blank" class="cert-link">Verify Certificate</a>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-img-wrap">
+                        <img src="./generative-ai-for-everyone.jpeg" alt="Generative AI for Everyone Certificate">
+                    </div>
+                    <div class="cert-info">
+                        <h3>Generative AI for Everyone</h3>
+                        <p class="cert-issuer">DeepLearning.AI &bull; Coursera (Jun 5, 2026)</p>
+                        <p>Foundations of Generative AI, LLMs, responsible AI practices, and real-world industry use cases.</p>
+                        <a href="https://coursera.org/verify/62FGCBFUC94T" target="_blank" class="cert-link">Verify Certificate</a>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-img-wrap">
+                        <img src="./prompt-engineering-chatgpt.jpeg" alt="Prompt Engineering for ChatGPT Certificate">
+                    </div>
+                    <div class="cert-info">
+                        <h3>Prompt Engineering for ChatGPT</h3>
+                        <p class="cert-issuer">Vanderbilt University &bull; Coursera (May 29, 2026)</p>
+                        <p>Practical prompt patterns and techniques for designing reliable AI-assisted workflows.</p>
+                        <a href="https://coursera.org/verify/ALCHZSOSPJOI" target="_blank" class="cert-link">Verify Certificate</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="goal" class="card">
+            <h2>My Current Goal</h2>
+            <p>My goal is to strengthen my HTML &amp; CSS fundamentals and build clean, well-structured web projects.</p>
+            <a href="https://sarthak-portfolio-website-nine.vercel.app/" target="_blank" class="cta-btn">Get in touch</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sarthak Sethi</p>
+    </footer>
+</body>
+</html>
